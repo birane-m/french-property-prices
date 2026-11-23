@@ -1,0 +1,10 @@
+# Données (jamais versionnées)
+data/
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Secrets (mots de passe de la base)
+.env
