@@ -8,3 +8,9 @@ __pycache__/
 
 # Secrets (mots de passe de la base)
 .env
+
+# LaTeX (fichiers de compilation)
+*.aux
+*.log
+*.out
+*.toc
