@@ -1,0 +1,51 @@
+\section{Périmètre et choix établis}
+\label{sec:perimetre}
+
+\subsection{Tableau des choix}
+
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.25}
+\caption{Périmètre du projet et statut de chaque choix.}\label{tab:perimetre}
+\begin{tabularx}{\textwidth}{@{}P{3.1cm}LP{2.3cm}@{}}\toprule
+Élément & Position retenue & Statut\\\midrule
+Source & DVF géolocalisées, dérivées des fichiers de la DGFiP & \valide\\
+Période & 2021 à 2025, soit les cinq millésimes disponibles & \valide\\
+Territoire en base & France entière (hors Alsace-Moselle et Mayotte, absents des données) & \valide\\
+Analyses & Vue nationale, puis zoom sur Paris et l'Île-de-France & \valide\\
+Biens analysés & Appartements et maisons pour les indicateurs de prix~; autres biens conservés en base & \valide\\
+Unité des indicateurs & La vente (\code{id_mutation}), et non la ligne du fichier & \valide\\
+Ventes retenues pour le prix au m² & Règle détaillée en section~\ref{sec:prix-m2} & \proposition\\
+Traitement des valeurs aberrantes & Règle à définir à partir de la distribution observée & \ouvert\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Zoom sur Paris et l'Île-de-France}
+En plus de la vue nationale, les analyses et le tableau de bord comportent une partie
+détaillée sur l'Île-de-France. Les zones sont définies par département~:
+\begin{itemize}
+  \item \textbf{Paris}~: département 75, détaillé par arrondissement (codes communes 75101 à 75120)~;
+  \item \textbf{Petite couronne}~: Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94)~;
+  \item \textbf{Grande couronne}~: Seine-et-Marne (77), Yvelines (78), Essonne (91), Val-d'Oise (95).
+\end{itemize}
+Ce zoom ne modifie pas la base, qui contient toujours l'ensemble du territoire~: il se
+traduit par des requêtes, des vues et une page de tableau de bord supplémentaires.
+
+\subsection{Prix au mètre carré~: règle de départ}
+\label{sec:prix-m2}
+Le prix au mètre carré est l'indicateur central du projet. Sa définition doit éviter les
+erreurs dues aux ventes sur plusieurs lignes. La règle proposée, à confirmer pendant
+l'exploration, est la suivante~:
+\begin{itemize}
+  \item ne retenir que les ventes dont la nature est \code{Vente}~;
+  \item ne retenir que les ventes comportant \textbf{un seul} local d'habitation
+  (un appartement ou une maison), les dépendances étant admises~;
+  \item exiger une surface réelle bâtie strictement positive~;
+  \item calculer le prix au mètre carré comme la valeur foncière de la vente divisée par
+  la surface réelle bâtie du local~;
+  \item résumer les prix par la \textbf{médiane}, moins sensible aux valeurs extrêmes que la
+  moyenne, accompagnée du nombre de ventes sur lequel elle repose.
+\end{itemize}
+
+Cette règle a des limites connues~: le prix d'une maison inclut son terrain, et celui d'un
+appartement peut inclure une cave ou un parking. Elles seront documentées plutôt que
+corrigées par des hypothèses non vérifiables. La part des ventes écartées par chaque
+critère sera mesurée.

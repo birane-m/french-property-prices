@@ -1,0 +1,33 @@
+\renewcommand{\bibname}{Références}
+% La bibliographie de la classe report ouvre un chapitre : on la présente comme une section.
+\begingroup
+\makeatletter\renewcommand{\chapter}{\@ifstar{\section*}{\section}}\makeatother
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{Références}
+
+\bibitem{dvf}
+Direction générale des finances publiques (DGFiP).
+\textit{Demandes de valeurs foncières (DVF)}. Publication sur
+\href{https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres}{data.gouv.fr},
+avec notice descriptive et conditions générales d'utilisation.
+Couverture 2021-2025, consultée le 21 novembre 2026.
+
+\bibitem{dvf-geo}
+Etalab. \textit{Demandes de valeurs foncières géolocalisées}. Publication sur
+\href{https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees}{data.gouv.fr}.
+Fichiers par année et par département~:
+\href{https://files.data.gouv.fr/geo-dvf/latest/csv/}{files.data.gouv.fr/geo-dvf/latest/csv}.
+Échantillon de Paris 2024 téléchargé le 23 novembre 2026.
+
+\bibitem{stats-dvf}
+data.gouv.fr. \textit{Statistiques DVF}~: nombre de ventes, moyenne et médiane des prix au m²
+par échelle géographique. Publication sur
+\href{https://www.data.gouv.fr/datasets/64998de5926530ebcecc7b15}{data.gouv.fr}~;
+visualisation sur \href{https://explore.data.gouv.fr/immobilier}{explore.data.gouv.fr/immobilier}.
+
+\bibitem{postgres}
+PostgreSQL Global Development Group. \textit{PostgreSQL 16 Documentation}.
+\href{https://www.postgresql.org/docs/16/}{postgresql.org/docs/16}.
+
+\end{thebibliography}
+\endgroup

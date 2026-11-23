@@ -1,0 +1,107 @@
+\section{Base de données PostgreSQL}
+\label{sec:base}
+
+\subsection{Pourquoi PostgreSQL}
+Le choix de PostgreSQL est justifié par la nature du projet~:
+\begin{itemize}
+  \item \textbf{des données relationnelles}~: ventes, biens, parcelles et communes sont liés
+  entre eux, et ces liens doivent être représentés explicitement~;
+  \item \textbf{l'intégrité}~: clés primaires, clés étrangères et contraintes garantissent la
+  cohérence des données une fois nettoyées~;
+  \item \textbf{les transactions}~: une étape de chargement ou de transformation réussit
+  entièrement ou n'est pas appliquée, ce qui évite les états intermédiaires incohérents~;
+  \item \textbf{un SQL analytique complet}~: CTE, fonctions de fenêtrage,
+  médianes avec \code{percentile_cont}, vues matérialisées, partitionnement~;
+  \item \textbf{un volume réel}~: plusieurs millions de lignes par an, suffisant pour que les
+  questions de performance se posent sur des données réelles, sans données synthétiques.
+\end{itemize}
+
+\subsection{Architecture des données}
+Le nettoyage et la transformation sont réalisés \textbf{dans PostgreSQL, en SQL}, selon une
+approche dite ELT~: les données sont d'abord chargées telles quelles, puis transformées dans
+la base. Pandas sert à explorer un échantillon et à définir les règles~; SQL les applique
+à l'ensemble des données. La base \code{french_property_prices} est organisée en trois
+schémas, un par étape.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[
+  node distance=9mm,
+  box/.style={draw=anthracite,line width=0.6pt,rounded corners=2pt,fill=grisFond,
+              align=center,font=\sffamily\small,minimum height=15mm,text width=31mm},
+  file/.style={box,fill=white,dashed},
+  arr/.style={-{Stealth[length=2.4mm]},line width=0.8pt,color=terreCuite}]
+  \node[file] (csv) {Fichiers DVF\\\footnotesize CSV compressés};
+  \node[box,right=of csv] (raw) {\textbf{raw}\\\footnotesize données brutes,\\ colonnes en texte};
+  \node[box,right=of raw] (core) {\textbf{core}\\\footnotesize tables propres\\ et normalisées};
+  \node[box,right=of core] (ana) {\textbf{analytics}\\\footnotesize vues d'indicateurs};
+  \draw[arr] (csv) -- node[above,font=\sffamily\scriptsize,text=grisTexte]{COPY} (raw);
+  \draw[arr] (raw) -- node[above,font=\sffamily\scriptsize,text=grisTexte]{SQL} (core);
+  \draw[arr] (core) -- node[above,font=\sffamily\scriptsize,text=grisTexte]{SQL} (ana);
+\end{tikzpicture}
+\caption{Flux des données dans la base~: du fichier brut aux indicateurs.}\label{fig:flux}
+\end{figure}
+
+\begin{itemize}
+  \item \code{raw}~: copie fidèle des fichiers, toutes colonnes en texte pour que l'import
+  n'échoue jamais. Les données brutes restent disponibles pour vérifier une règle.
+  \item \code{core}~: tables typées et normalisées, avec leurs clés et contraintes.
+  \item \code{analytics}~: vues et vues matérialisées qui calculent les indicateurs utilisés
+  par les analyses et le tableau de bord.
+\end{itemize}
+
+\subsection{Modélisation}
+La structure définitive sera arrêtée après l'exploration des données. Le travail attendu
+comprend~:
+\begin{itemize}
+  \item l'identification des entités~; les entités pressenties sont la commune, la vente
+  (mutation), le bien (local), la parcelle et le lot~;
+  \item le choix des clés primaires et étrangères, et la vérification de leur unicité réelle
+  dans les données~;
+  \item la détermination des relations et de leurs cardinalités~; par exemple, une vente
+  peut porter sur plusieurs biens et plusieurs parcelles~;
+  \item un diagramme entité-association et un schéma relationnel documentés~;
+  \item une normalisation jusqu'à la troisième forme normale lorsqu'elle est pertinente,
+  en commençant par la suppression du groupe répété des lots.
+\end{itemize}
+
+\subsection{Exigences de préparation et de qualité}
+Toute transformation doit être accompagnée d'une raison et d'un contrôle.
+
+\begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{1.22}
+\caption{Exigences de qualité et critères de vérification.}\label{tab:exigences}
+\begin{tabularx}{\textwidth}{@{}P{3.6cm}L@{}}\toprule
+Exigence & Critère de vérification\\\midrule
+Traçabilité & Fichier source, millésime, date de téléchargement et empreinte SHA-256 consignés.\\
+Import complet & Nombre de lignes de chaque fichier égal au nombre de lignes chargées dans \code{raw}.\\
+Prix compté une fois & Valeur foncière portée au niveau de la vente~; contrôle par comparaison des totaux par \code{id_mutation}.\\
+Filtres explicites & Chaque règle de nettoyage documentée et chiffrée~; tableau de passage des lignes brutes aux ventes analysées.\\
+Valeurs aberrantes & Règle déclarée, effets mesurés, lignes écartées comptées et non supprimées des données brutes.\\
+Intégrité & Clés primaires et étrangères, \code{NOT NULL} et \code{CHECK} sur les tables de \code{core}.\\
+Indicateurs vérifiables & Dénominateur (nombre de ventes) indiqué avec chaque médiane~; comparaison avec les statistiques officielles.\\
+Reproductibilité & Base reconstruite de zéro en exécutant les scripts SQL dans l'ordre.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Optimisation des performances}
+L'étude d'optimisation porte sur les requêtes réellement utilisées par les analyses et le
+tableau de bord, par exemple le calcul du prix médian pour une commune et une période.
+Chaque optimisation est mesurée avec \code{EXPLAIN ANALYZE}, avant et après.
+
+\begin{itemize}
+  \item \textbf{Index B-tree} sur les colonnes de filtre (commune, date), avec lecture des plans
+  d'exécution (parcours séquentiel ou parcours d'index).
+  \item \textbf{Index composite}, par exemple \code{(code_commune, date_mutation)}, et effet
+  de l'ordre des colonnes.
+  \item \textbf{Index sur les clés étrangères} et coût des jointures selon la stratégie choisie
+  par PostgreSQL.
+  \item \textbf{Partitionnement par année}, justifié par l'arrivée des données par millésime~:
+  élimination des partitions inutiles et suppression d'une année en une opération.
+  \item \textbf{Vues matérialisées} pour les agrégats du tableau de bord, rafraîchies après
+  chaque mise à jour des données.
+  \item \textbf{Import en masse}~: \code{COPY} comparé à des insertions ligne par ligne, et
+  création des index avant ou après le chargement.
+\end{itemize}
+
+Les mesures sont faites sur les données réelles, sans données synthétiques. Les temps
+obtenus dépendent de l'ordinateur utilisé~: ils seront présentés comme des comparaisons
+relatives (avec et sans optimisation), et non comme des performances absolues.

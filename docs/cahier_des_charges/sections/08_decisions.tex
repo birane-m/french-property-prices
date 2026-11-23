@@ -1,0 +1,45 @@
+\section{Registre des décisions}
+\label{sec:decisions}
+
+\subsection{Décisions prises}
+
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.22}
+\caption{Décisions du cadrage (21 et 23 novembre 2026).}\label{tab:decisions}
+\begin{tabularx}{\textwidth}{@{}P{0.8cm}P{4.4cm}L@{}}\toprule
+ID & Décision & Justification\\\midrule
+D1 & Version DVF géolocalisées & Colonnes normalisées, identifiant de vente, coordonnées et découpage par département\\
+D2 & Période 2021-2025, France entière en base & Tous les millésimes disponibles~; le volume rend l'étude d'optimisation réelle\\
+D3 & Zoom sur Paris et l'Île-de-France & Marché aux dynamiques propres, détaillé par arrondissement et par couronne\\
+D4 & Nettoyage en SQL dans PostgreSQL (ELT) & Passage à l'échelle, transformations au plus près des données, scripts reproductibles\\
+D5 & Schémas \code{raw}, \code{core}, \code{analytics} & Flux lisible du brut aux indicateurs~; données brutes conservées\\
+D6 & Exploration sur un échantillon (Paris 2024) & Fichier léger pour comprendre les données avant de charger l'ensemble\\
+D7 & Dépôt \code{french-property-prices}, public & Nom explicite en anglais~; seuls les scripts, la documentation et des résultats agrégés sont publiés\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Points ouverts}
+\begin{itemize}
+  \item \textbf{P1. Règle du prix au m²}~: confirmer ou ajuster la proposition de la
+  section~\ref{sec:prix-m2} après l'exploration.
+  \item \textbf{P2. Valeurs aberrantes}~: choisir une règle (bornes de prix au m², percentiles)
+  à partir de la distribution observée.
+  \item \textbf{P3. Accès de Power BI aux données}~: PostgreSQL sous Windows ou export des vues
+  d'indicateurs (section~\ref{sec:exploitation}).
+  \item \textbf{P4. Mises à jour semestrielles}~: rechargement complet ou mise à jour partielle
+  lorsque de nouveaux fichiers DVF sont publiés.
+  \item \textbf{P5. Seuil de publication}~: nombre minimal de ventes en dessous duquel une
+  médiane n'est pas affichée.
+\end{itemize}
+
+\subsection{Hors périmètre et extensions possibles}
+Ne font pas partie de cette version~: la prédiction des prix par apprentissage automatique,
+une application web ou une API, l'automatisation des mises à jour et tout déploiement.
+Les extensions envisageables, si le socle est terminé, sont des requêtes spatiales avec
+PostGIS, l'enrichissement par d'autres sources publiques (loyers, population) ou un modèle
+d'estimation des prix. Aucune ne doit retarder la livraison du projet principal.
+
+\FloatBarrier
+\bilan{Le projet construit une base PostgreSQL fiable à partir de données publiques réelles,
+avec des règles explicites et des indicateurs vérifiables. Sa réussite repose d'abord sur la
+qualité de la chaîne de données et sur la capacité à justifier chaque choix~; les analyses
+et le tableau de bord en sont l'aboutissement.}

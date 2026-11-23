@@ -1,0 +1,91 @@
+\section{Organisation du projet}
+\label{sec:organisation}
+
+\subsection{Phases et critères de passage}
+Le projet est réalisé phase par phase. Une phase n'est commencée qu'une fois la précédente
+vérifiée.
+
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.22}
+\caption{Phases du projet, critères de passage et état au 23 novembre 2026.}\label{tab:phases}
+\begin{tabularx}{\textwidth}{@{}P{2.9cm}LLP{1.8cm}@{}}\toprule
+Phase & Travail & Critère de passage & État\\\midrule
+1. Installation & Dépôt GitHub, base \code{french_property_prices}, schémas, environnement Python, échantillon &
+Dépôt en ligne, schémas créés, échantillon lisible & Réalisée\\
+2. Exploration & Étude de l'échantillon de Paris 2024 avec Pandas &
+Colonnes comprises, problèmes listés et chiffrés, règles proposées & À faire\\
+3. Modélisation & Entités, clés, cardinalités, diagramme, normalisation &
+Schéma validé et justifié, cohérent avec les données observées & À faire\\
+4. Import et nettoyage & Chargement dans \code{raw}, transformation vers \code{core} en SQL &
+Contrôles de la section~\ref{sec:base} vérifiés sur toutes les années & À faire\\
+5. Requêtes et analyses & Requêtes répondant aux questions Q1 à Q5, vues \code{analytics} &
+Chaque question a un résultat, une interprétation et une limite & À faire\\
+6. Optimisation & Index, partitionnement, vues matérialisées, mesures &
+Gains mesurés avant et après, plans d'exécution expliqués & À faire\\
+7. Python et Power BI & Analyses en notebooks, tableau de bord &
+Graphiques et tableau de bord alimentés par la base & À faire\\
+8. Documentation & README, rapport, nettoyage du dépôt &
+Reproduction possible à partir de la documentation seule & À faire\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Structure du dépôt}
+La structure suivante est indicative et pourra évoluer.
+
+\noindent\begin{minipage}{\textwidth}\small
+\begin{verbatim}
+french-property-prices/
+|-- data/                  (non versionné)
+|   `-- raw/               fichiers DVF téléchargés
+|-- docs/
+|   |-- cahier_des_charges/   sources LaTeX de ce document
+|   `-- notes.md           idées et constats au fil de l'eau
+|-- notebooks/             exploration et analyses
+|-- sql/
+|   |-- schema/            création des schémas et des tables
+|   |-- import/            chargement dans raw
+|   |-- transform/         passage de raw à core
+|   |-- analytics/         vues d'indicateurs
+|   `-- optimization/      index, partitionnement, mesures
+|-- src/                   scripts Python (téléchargement, connexion)
+|-- reports/               figures et rapport final
+|-- dashboard/             fichier Power BI
+|-- requirements.txt
+|-- README.md
+`-- .gitignore
+\end{verbatim}
+\end{minipage}
+
+\subsection{Livrables}
+À la fin du projet, le dépôt doit contenir~:
+\begin{enumerate}
+  \item une base PostgreSQL reconstructible à partir de scripts SQL ordonnés~;
+  \item un schéma relationnel documenté, avec son diagramme~;
+  \item les scripts d'import et de nettoyage, avec le tableau de passage des données~;
+  \item les requêtes d'analyse, fondamentales et avancées, rattachées aux questions métier~;
+  \item une étude d'optimisation avec ses mesures~;
+  \item les notebooks d'exploration et d'analyse connectés à la base~;
+  \item le tableau de bord Power BI~;
+  \item un README clair et un rapport final.
+\end{enumerate}
+
+\subsection{Critères de réussite}
+Le projet est considéré comme terminé lorsque~:
+\begin{itemize}
+  \item les sources, le périmètre et les règles de nettoyage sont documentés~;
+  \item la base peut être reconstruite de zéro en suivant le README~;
+  \item chaque question métier a une réponse chiffrée, avec son nombre de ventes et ses limites~;
+  \item les indicateurs ont été comparés aux statistiques officielles et les écarts expliqués~;
+  \item l'étude d'optimisation présente des mesures réelles et leur interprétation~;
+  \item aucune donnée brute ni aucun mot de passe ne figure dans le dépôt.
+\end{itemize}
+
+\subsection{Méthode de travail}
+\begin{itemize}
+  \item Avancer phase par phase, chaque phase étant vérifiée avant la suivante.
+  \item Justifier chaque choix technique et documenter les alternatives écartées.
+  \item Ne pas ajouter de technologie ou de fonctionnalité sans besoin identifié.
+  \item Vérifier chaque résultat (comptages, contrôles, comparaisons) avant de l'utiliser.
+  \item Documenter au fil de l'eau (\code{docs/notes.md}, commits explicites).
+  \item Consigner toute modification d'une décision dans le registre de la section~\ref{sec:decisions}.
+  \item Ne pas présenter le projet comme une architecture de production.
+\end{itemize}

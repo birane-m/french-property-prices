@@ -1,0 +1,40 @@
+\section{Questions métier}
+\label{sec:questions}
+
+\subsection{Questions principales}
+Les questions suivantes forment le socle des analyses. Le projet privilégie un petit nombre
+de questions bien traitées plutôt qu'une accumulation d'indicateurs juxtaposés.
+
+\begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{1.25}
+\caption{Questions métier, résultats attendus et précautions.}\label{tab:questions}
+\begin{tabularx}{\textwidth}{@{}P{4.6cm}LL@{}}\toprule
+Question & Résultat attendu & Précaution\\\midrule
+Q1. Quel est le prix médian au m² par commune, département et type de bien~? &
+Tableaux et carte des prix médians, avec le nombre de ventes &
+Ne pas publier de médiane calculée sur trop peu de ventes\\
+Q2. Comment les prix et le nombre de ventes ont-ils évolué depuis 2021~? &
+Séries mensuelles ou trimestrielles, nationales et régionales &
+Derniers mois possiblement incomplets~; aucune cause attribuée automatiquement\\
+Q3. Où les prix ont-ils le plus augmenté ou baissé~? &
+Classement des territoires selon l'évolution du prix médian &
+Comparer des périodes complètes et des territoires avec assez de ventes\\
+Q4. Quel écart entre Paris, la petite couronne et la grande couronne~? &
+Comparaison des niveaux et des évolutions, détail par arrondissement &
+Distinguer appartements et maisons, dont la répartition diffère\\
+Q5. Comment la surface et le nombre de pièces influencent-ils le prix au m²~? &
+Prix médian par tranche de surface et de pièces &
+Décrire une association, sans conclure à un effet causal\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Validation des indicateurs}
+Les indicateurs produits par le projet seront comparés aux statistiques officielles
+publiées sur data.gouv.fr à partir des mêmes données~\cite{stats-dvf}, consultables sur
+\href{https://explore.data.gouv.fr/immobilier}{explore.data.gouv.fr/immobilier}. Ces
+statistiques donnent notamment le nombre de ventes et le prix médian au m² par territoire.
+
+Cette comparaison sert de contrôle de cohérence~: des écarts sont attendus, car les règles
+de sélection des ventes ne sont pas forcément identiques. L'objectif est de vérifier que
+les ordres de grandeur concordent et d'expliquer chaque écart important par une différence
+de méthode identifiée. Une divergence inexpliquée sera traitée comme un signal d'erreur
+possible dans le nettoyage ou les requêtes.

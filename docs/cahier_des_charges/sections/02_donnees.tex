@@ -1,0 +1,69 @@
+\section{Données sources}
+\label{sec:donnees}
+
+\subsection{Origine}
+Le jeu \textit{Demandes de valeurs foncières} est produit par la direction générale des
+finances publiques (DGFiP) et publié sur data.gouv.fr~\cite{dvf}. Il recense les
+transactions immobilières des cinq dernières années et il est mis à jour deux fois par an.
+En novembre 2026, il couvre les années 2021 à 2025.
+
+Le projet utilise la version \textbf{DVF géolocalisées}~\cite{dvf-geo}, dérivée des fichiers
+de la DGFiP. Par rapport aux fichiers bruts, elle propose des colonnes renommées, un
+séparateur décimal normalisé, des codes postaux et communes harmonisés, un identifiant de
+vente (\code{id_mutation}) et les coordonnées du centre de chaque parcelle. Elle est
+découpée par année et par département, ce qui permet de travailler d'abord sur un
+échantillon.
+
+\subsection{Structure observée}
+Un premier aperçu du fichier de Paris pour 2024 compte 74\,800 lignes de données et 40
+colonnes. Les colonnes se regroupent en familles qui annoncent les futures tables~:
+\begin{itemize}
+  \item \textbf{la vente}~: \code{id_mutation}, \code{date_mutation}, \code{numero_disposition}, \code{nature_mutation}, \code{valeur_fonciere}~;
+  \item \textbf{l'adresse et la commune}~: \code{adresse_*}, \code{code_postal}, \code{code_commune}, \code{nom_commune} et \code{code_departement}~;
+  \item \textbf{la parcelle}~: \code{id_parcelle}, \code{longitude}, \code{latitude}~;
+  \item \textbf{le bien (local)}~: \code{type_local}, \code{surface_reelle_bati}, \code{nombre_pieces_principales}~;
+  \item \textbf{les lots de copropriété}~: \code{lot1_numero} à \code{lot5_surface_carrez}, \code{nombre_lots}~;
+  \item \textbf{le terrain}~: \code{nature_culture}, \code{surface_terrain}.
+\end{itemize}
+
+\subsection{Difficultés identifiées}
+
+\subsubsection{Une vente sur plusieurs lignes}
+Une ligne correspond à un bien ou à une parcelle, et non à une vente. Dans l'échantillon,
+la vente \code{2024-1193218} occupe deux lignes~: un appartement de 86~m² et une dépendance.
+La valeur foncière de 1\,042\,000~€ est le prix total de la vente, répété sur chaque ligne.
+L'additionner compterait 2\,084\,000~€~; le prix au mètre carré correct est
+1\,042\,000 / 86, soit environ 12\,116~€/m². Le nombre de lignes n'est donc pas le nombre
+de ventes, et tout indicateur devra être calculé au niveau de la vente.
+
+\subsubsection{Valeurs aberrantes}
+Des montants très faibles ou très élevés apparaissent dans les données (ventes à l'euro
+symbolique, ensembles immobiliers vendus en bloc). Ils devront être repérés, mesurés et
+traités par une règle déclarée, sans suppression silencieuse.
+
+\subsubsection{Groupe répété}
+Les colonnes \code{lot1} à \code{lot5} décrivent la même information sur cinq colonnes
+numérotées. Cette structure ne respecte pas la première forme normale et sera corrigée
+lors de la modélisation.
+
+\subsubsection{Territoires absents}
+Les départements du Bas-Rhin, du Haut-Rhin et de la Moselle, ainsi que Mayotte, ne figurent
+pas dans DVF en raison de leur régime foncier propre. Les résultats « nationaux » porteront
+donc sur la France hors ces territoires, ce qui sera précisé à chaque fois.
+
+\subsubsection{Millésimes non figés}
+À chaque mise à jour, de nouvelles transactions peuvent être ajoutées aux années déjà
+publiées~\cite{dvf}. Les derniers mois disponibles peuvent être incomplets. La date de
+téléchargement des fichiers sera conservée, et les évolutions récentes seront interprétées
+avec prudence.
+
+\subsection{Conditions d'utilisation}
+Les fichiers DVF contiennent des données à caractère personnel. Leur réutilisation ne doit
+pas permettre l'indexation des données par les moteurs de recherche externes~\cite{dvf}.
+En conséquence~:
+\begin{itemize}
+  \item les fichiers bruts et les tables détaillées ne sont \textbf{jamais publiés} sur GitHub
+  (le dossier \code{data/} est exclu du dépôt)~;
+  \item le dépôt contient uniquement les scripts, la documentation et des résultats agrégés~;
+  \item aucune analyse ne cherche à identifier un vendeur, un acheteur ou un bien particulier.
+\end{itemize}

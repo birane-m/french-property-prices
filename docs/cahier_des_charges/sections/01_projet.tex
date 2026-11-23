@@ -1,0 +1,54 @@
+\section{Présentation du projet}
+\label{sec:projet}
+
+\subsection{Finalité}
+Le projet consiste à construire une base de données relationnelle PostgreSQL à partir des
+données publiques des ventes immobilières en France (DVF), puis à l'exploiter pour produire
+des indicateurs de prix fiables et les présenter dans un tableau de bord.
+
+Il poursuit deux objectifs complémentaires~:
+\begin{itemize}
+  \item \textbf{un objectif d'analyse}~: transformer des données brutes, désordonnées et
+  volumineuses en indicateurs justes (prix au mètre carré, nombre de ventes, évolutions)
+  et les comparer entre territoires~;
+  \item \textbf{un objectif technique}~: concevoir, alimenter, interroger et optimiser
+  une base PostgreSQL selon des pratiques rigoureuses~: scripts reproductibles, intégrité
+  des données, versionnement et documentation.
+\end{itemize}
+
+Chaque choix technique est justifié, comparé à ses alternatives et accompagné de ses
+limites.
+
+\subsection{Contexte}
+Les données DVF recensent les ventes immobilières déclarées à l'administration fiscale.
+Elles sont publiques, réelles et couvrent tout le territoire, mais elles ne sont pas
+exploitables telles quelles~: une même vente peut occuper plusieurs lignes, le prix total
+y est répété, certaines valeurs sont aberrantes et plusieurs informations sont regroupées
+dans des colonnes répétées. Un calcul naïf, comme une moyenne des prix ligne par ligne,
+donne des résultats faux.
+
+La valeur ajoutée du projet tient donc moins à la nouveauté des chiffres qu'à la rigueur
+de la chaîne qui les produit~: une base structurée, des règles de nettoyage explicites,
+des indicateurs définis précisément et une méthode vérifiable. L'application officielle
+de consultation des données présente les ventes une par une~; le projet vise au contraire
+des tendances et des comparaisons agrégées.
+
+\subsection{Problématique}
+\begin{quote}\itshape
+Comment transformer les données brutes DVF en indicateurs fiables de prix immobiliers, et
+que révèlent-ils de l'évolution du marché français depuis 2021, en particulier à Paris et
+en Île-de-France~?
+\end{quote}
+
+La période étudiée couvre le marché d'après-crise sanitaire, la hausse des taux d'intérêt
+de 2022-2023 puis l'ajustement des prix qui a suivi. Le projet décrit ces évolutions sans
+les attribuer automatiquement à une cause~: les données DVF ne contiennent ni les taux
+d'emprunt ni les caractéristiques des acheteurs.
+
+\subsection{Positionnement}
+Le projet est conduit sur un ordinateur personnel, avec une base PostgreSQL locale. Il ne
+s'agit pas d'une architecture de production~: il n'y a ni haute disponibilité, ni
+utilisateurs multiples, ni mises à jour automatisées. Ce positionnement sera rappelé dans
+la documentation. Les choix techniques restent ceux qu'on attendrait d'un travail
+professionnel~: scripts reproductibles, intégrité des données, versionnement et
+documentation.
