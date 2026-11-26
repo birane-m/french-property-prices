@@ -6,13 +6,13 @@ Le projet est réalisé phase par phase. Une phase n'est commencée qu'une fois 
 vérifiée.
 
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.22}
-\caption{Phases du projet, critères de passage et état au 23 novembre 2026.}\label{tab:phases}
+\caption{Phases du projet, critères de passage et état au 26 novembre 2026.}\label{tab:phases}
 \begin{tabularx}{\textwidth}{@{}P{2.9cm}LLP{1.8cm}@{}}\toprule
 Phase & Travail & Critère de passage & État\\\midrule
 1. Installation & Dépôt GitHub, base \code{french_property_prices}, schémas, environnement Python, échantillon &
 Dépôt en ligne, schémas créés, échantillon lisible & Réalisée\\
 2. Exploration & Étude de l'échantillon de Paris 2024 avec Pandas &
-Colonnes comprises, problèmes listés et chiffrés, règles proposées & À faire\\
+Colonnes comprises, problèmes listés et chiffrés, règles proposées & Réalisée\\
 3. Modélisation & Entités, clés, cardinalités, diagramme, normalisation &
 Schéma validé et justifié, cohérent avec les données observées & À faire\\
 4. Import et nettoyage & Chargement dans \code{raw}, transformation vers \code{core} en SQL &
@@ -38,6 +38,7 @@ french-property-prices/
 |   `-- raw/               fichiers DVF téléchargés
 |-- docs/
 |   |-- cahier_des_charges/   sources LaTeX de ce document
+|   |-- dictionnaire_donnees.md   signification des colonnes
 |   `-- notes.md           idées et constats au fil de l'eau
 |-- notebooks/             exploration et analyses
 |-- sql/
@@ -51,6 +52,7 @@ french-property-prices/
 |-- dashboard/             fichier Power BI
 |-- requirements.txt
 |-- README.md
+|-- .gitattributes         notebooks publiés sans sorties
 `-- .gitignore
 \end{verbatim}
 \end{minipage}

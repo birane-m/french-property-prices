@@ -10,13 +10,16 @@ En novembre 2026, il couvre les années 2021 à 2025.
 Le projet utilise la version \textbf{DVF géolocalisées}~\cite{dvf-geo}, dérivée des fichiers
 de la DGFiP. Par rapport aux fichiers bruts, elle propose des colonnes renommées, un
 séparateur décimal normalisé, des codes postaux et communes harmonisés, un identifiant de
-vente (\code{id_mutation}) et les coordonnées du centre de chaque parcelle. Elle est
-découpée par année et par département, ce qui permet de travailler d'abord sur un
-échantillon.
+vente (\code{id_mutation}) et les coordonnées du centre de chaque parcelle.
+
+Depuis la livraison d'octobre 2026, Etalab publie un fichier par année et un fichier sur
+cinq ans~; l'ancien découpage par département est conservé comme archive. L'échantillon
+exploré provient de cette archive (livraison d'avril 2026). L'import complet utilisera
+les fichiers annuels de la livraison la plus récente.
 
 \subsection{Structure observée}
-Un premier aperçu du fichier de Paris pour 2024 compte 74\,800 lignes de données et 40
-colonnes. Les colonnes se regroupent en familles qui annoncent les futures tables~:
+Le fichier de Paris pour 2024 compte 74\,800 lignes, 40 colonnes et 36\,154 ventes
+distinctes, soit environ deux lignes par vente. Les colonnes se regroupent en familles qui annoncent les futures tables~:
 \begin{itemize}
   \item \textbf{la vente}~: \code{id_mutation}, \code{date_mutation}, \code{numero_disposition}, \code{nature_mutation}, \code{valeur_fonciere}~;
   \item \textbf{l'adresse et la commune}~: \code{adresse_*}, \code{code_postal}, \code{code_commune}, \code{nom_commune} et \code{code_departement}~;
@@ -29,16 +32,36 @@ colonnes. Les colonnes se regroupent en familles qui annoncent les futures table
 \subsection{Difficultés identifiées}
 
 \subsubsection{Une vente sur plusieurs lignes}
-Une ligne correspond à un bien ou à une parcelle, et non à une vente. Dans l'échantillon,
-la vente \code{2024-1193218} occupe deux lignes~: un appartement de 86~m² et une dépendance.
-La valeur foncière de 1\,042\,000~€ est le prix total de la vente, répété sur chaque ligne.
-L'additionner compterait 2\,084\,000~€~; le prix au mètre carré correct est
-1\,042\,000 / 86, soit environ 12\,116~€/m². Le nombre de lignes n'est donc pas le nombre
-de ventes, et tout indicateur devra être calculé au niveau de la vente.
+Une ligne correspond à un local (appartement, maison, dépendance, local commercial) ou à
+une nature de culture, et non à une vente. Dans l'échantillon, la vente
+\code{2024-1193218} occupe cinq lignes~: un appartement de 86~m² et quatre dépendances,
+sur deux adresses. La valeur foncière de 1\,042\,000~€ est le prix total de la vente,
+répété sur chaque ligne~: l'additionner compterait 5\,210\,000~€. Le prix au mètre carré
+correct est 1\,042\,000 / 86, soit environ 12\,116~€/m². Tout indicateur doit donc être
+calculé au niveau de la vente.
+
+L'exploration confirme que le prix et la date sont constants à l'intérieur d'une vente.
+La plus grosse vente de l'échantillon compte 769 lignes (un ensemble de 429 appartements,
+311 dépendances et 28 locaux commerciaux).
+
+\subsubsection{Combinaisons et lignes identiques}
+Lorsqu'une vente porte sur plusieurs locaux construits sur un terrain à plusieurs natures
+de culture, le fichier contient toutes les combinaisons local × nature de culture~\cite{notice-dvf}. Par
+ailleurs, DVF ne contient pas d'identifiant de local~: deux caves de la même vente peuvent
+donner deux lignes identiques. L'échantillon compte 7\,728 lignes identiques à une autre.
+Elles ne sont pas supprimées, mais les surfaces ne doivent jamais être additionnées
+ligne par ligne.
+
+\subsubsection{Identifiant de vente non stable}
+L'identifiant \code{id_mutation} sert à regrouper les lignes d'une même vente dans une
+livraison, mais il n'est pas stable d'une livraison à l'autre. Il ne peut pas servir de
+clé durable~: la livraison d'origine de chaque donnée sera conservée.
 
 \subsubsection{Valeurs aberrantes}
-Des montants très faibles ou très élevés apparaissent dans les données (ventes à l'euro
-symbolique, ensembles immobiliers vendus en bloc). Ils devront être repérés, mesurés et
+Des montants très faibles ou très élevés apparaissent dans les données. Dans
+l'échantillon, 250 ventes affichent moins de 1\,000~€, dont plusieurs à 1~€, et 578 ventes
+contenant un logement sont inférieures à 10\,000~€. À l'inverse, 203 ventes dépassent
+10 millions d'euros (immeubles et ensembles). 25 ventes n'ont aucun prix. Ils devront être repérés, mesurés et
 traités par une règle déclarée, sans suppression silencieuse.
 
 \subsubsection{Groupe répété}

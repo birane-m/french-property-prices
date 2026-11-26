@@ -4,31 +4,38 @@
 \subsection{Décisions prises}
 
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.22}
-\caption{Décisions du cadrage (21 et 23 novembre 2026).}\label{tab:decisions}
+\caption{Décisions du cadrage et de l'exploration (21 au 26 novembre 2026).}\label{tab:decisions}
 \begin{tabularx}{\textwidth}{@{}P{0.8cm}P{4.4cm}L@{}}\toprule
 ID & Décision & Justification\\\midrule
-D1 & Version DVF géolocalisées & Colonnes normalisées, identifiant de vente, coordonnées et découpage par département\\
+D1 & Version DVF géolocalisées & Colonnes normalisées, identifiant de vente et coordonnées des parcelles\\
 D2 & Période 2021-2025, France entière en base & Tous les millésimes disponibles~; le volume rend l'étude d'optimisation réelle\\
 D3 & Zoom sur Paris et l'Île-de-France & Marché aux dynamiques propres, détaillé par arrondissement et par couronne\\
 D4 & Nettoyage en SQL dans PostgreSQL (ELT) & Passage à l'échelle, transformations au plus près des données, scripts reproductibles\\
 D5 & Schémas \code{raw}, \code{core}, \code{analytics} & Flux lisible du brut aux indicateurs~; données brutes conservées\\
 D6 & Exploration sur un échantillon (Paris 2024) & Fichier léger pour comprendre les données avant de charger l'ensemble\\
-D7 & Dépôt \code{french-property-prices}, public & Nom explicite en anglais~; seuls les scripts, la documentation et des résultats agrégés sont publiés\\\bottomrule
+D7 & Dépôt \code{french-property-prices}, public & Nom explicite en anglais~; seuls les scripts, la documentation et des résultats agrégés sont publiés\\
+D8 & Unité d'analyse~: la vente (\code{id_mutation}) & Prix et date constants dans une vente~; 36\,154 ventes pour 74\,800 lignes à Paris en 2024\\
+D9 & Lignes identiques conservées & Pas d'identifiant de local dans DVF~: des locaux distincts peuvent donner des lignes identiques\\
+D10 & Règle du prix au m² et surface réelle bâtie & Testées sur l'échantillon~; surface Carrez trop souvent absente\\
+D11 & Import final à partir des fichiers annuels & Découpage par département archivé depuis octobre 2026\\
+D12 & Notebooks publiés sans sorties (nbstripout) & Les sorties affichent des lignes brutes, qui ne doivent pas être publiées\\\bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Points ouverts}
+Le point P1 (règle du prix au m²) est résolu par la décision D10.
 \begin{itemize}
-  \item \textbf{P1. Règle du prix au m²}~: confirmer ou ajuster la proposition de la
-  section~\ref{sec:prix-m2} après l'exploration.
-  \item \textbf{P2. Valeurs aberrantes}~: choisir une règle (bornes de prix au m², percentiles)
-  à partir de la distribution observée.
+  \item \textbf{P2. Valeurs aberrantes}~: choisir une règle à partir de la distribution
+  observée, par exemple écarter les ventes situées hors des 1\textsuperscript{er} et
+  99\textsuperscript{e} centiles du prix au m², par département et par année.
   \item \textbf{P3. Accès de Power BI aux données}~: PostgreSQL sous Windows ou export des vues
   d'indicateurs (section~\ref{sec:exploitation}).
   \item \textbf{P4. Mises à jour semestrielles}~: rechargement complet ou mise à jour partielle
   lorsque de nouveaux fichiers DVF sont publiés.
   \item \textbf{P5. Seuil de publication}~: nombre minimal de ventes en dessous duquel une
   médiane n'est pas affichée.
+  \item \textbf{P6. Identifiant durable}~: \code{id_mutation} n'étant pas stable entre les
+  livraisons, définir comment identifier une vente d'une livraison à l'autre, si nécessaire.
 \end{itemize}
 
 \subsection{Hors périmètre et extensions possibles}

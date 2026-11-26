@@ -13,7 +13,8 @@ Territoire en base & France entière (hors Alsace-Moselle et Mayotte, absents de
 Analyses & Vue nationale, puis zoom sur Paris et l'Île-de-France & \valide\\
 Biens analysés & Appartements et maisons pour les indicateurs de prix~; autres biens conservés en base & \valide\\
 Unité des indicateurs & La vente (\code{id_mutation}), et non la ligne du fichier & \valide\\
-Ventes retenues pour le prix au m² & Règle détaillée en section~\ref{sec:prix-m2} & \proposition\\
+Ventes retenues pour le prix au m² & Règle détaillée en section~\ref{sec:prix-m2} & \valide\\
+Surface de référence & Surface réelle bâtie du logement & \valide\\
 Traitement des valeurs aberrantes & Règle à définir à partir de la distribution observée & \ouvert\\\bottomrule
 \end{tabularx}
 \end{table}
@@ -29,10 +30,10 @@ détaillée sur l'Île-de-France. Les zones sont définies par département~:
 Ce zoom ne modifie pas la base, qui contient toujours l'ensemble du territoire~: il se
 traduit par des requêtes, des vues et une page de tableau de bord supplémentaires.
 
-\subsection{Prix au mètre carré~: règle de départ}
+\subsection{Prix au mètre carré}
 \label{sec:prix-m2}
 Le prix au mètre carré est l'indicateur central du projet. Sa définition doit éviter les
-erreurs dues aux ventes sur plusieurs lignes. La règle proposée, à confirmer pendant
+erreurs dues aux ventes sur plusieurs lignes. La règle retenue, testée pendant
 l'exploration, est la suivante~:
 \begin{itemize}
   \item ne retenir que les ventes dont la nature est \code{Vente}~;
@@ -45,7 +46,17 @@ l'exploration, est la suivante~:
   moyenne, accompagnée du nombre de ventes sur lequel elle repose.
 \end{itemize}
 
+La surface réelle bâtie est préférée à la surface Carrez~: elle est renseignée pour la
+quasi-totalité des appartements, alors que la surface Carrez ne l'est que pour 48~\% des
+lignes d'appartements. Quand les deux existent, elles sont très proches (rapport médian
+de 1,00).
+
+Sur l'échantillon de Paris 2024, la règle conserve 25\,688 ventes sur 36\,154 (71~\%) et
+donne un prix médian d'environ 9\,540~€/m². Le tableau de passage figure dans le notebook
+d'exploration.
+
 Cette règle a des limites connues~: le prix d'une maison inclut son terrain, et celui d'un
-appartement peut inclure une cave ou un parking. Elles seront documentées plutôt que
-corrigées par des hypothèses non vérifiables. La part des ventes écartées par chaque
-critère sera mesurée.
+appartement peut inclure une cave ou un parking. Par ailleurs, un appartement répété sur
+plusieurs lignes (combinaison avec des natures de culture) est compté plusieurs fois~;
+la modélisation devra compter les locaux distincts. Les valeurs aberrantes restent à
+traiter (991 ventes sous 3\,000~€/m² et 88 au-dessus de 30\,000~€/m² dans l'échantillon).
