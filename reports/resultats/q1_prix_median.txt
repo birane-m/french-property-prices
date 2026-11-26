@@ -1,0 +1,225 @@
+Timing is on.
+ code_departement |  type_bien  | nb_ventes | prix_m2_median 
+------------------+-------------+-----------+----------------
+ 01               | Appartement |      2860 |           2660
+ 01               | Maison      |      4931 |           2509
+ 02               | Appartement |       615 |           1300
+ 02               | Maison      |      5171 |           1269
+ 03               | Appartement |      1151 |           1255
+ 03               | Maison      |      3362 |           1242
+ 04               | Appartement |      1374 |           2134
+ 04               | Maison      |      1592 |           2535
+ 05               | Appartement |      2135 |           2921
+ 05               | Maison      |       935 |           2830
+ 06               | Appartement |     19911 |           4846
+ 06               | Maison      |      3526 |           5399
+ 07               | Appartement |       944 |           1552
+ 07               | Maison      |      2903 |           2159
+ 08               | Appartement |       461 |           1136
+ 08               | Maison      |      2393 |           1319
+ 09               | Appartement |       331 |           1550
+ 09               | Maison      |      1969 |           1500
+ 10               | Appartement |      1281 |           1507
+ 10               | Maison      |      2505 |           1545
+ 11               | Appartement |      2111 |           2328
+ 11               | Maison      |      4925 |           1806
+ 12               | Appartement |       984 |           1904
+ 12               | Maison      |      2458 |           1531
+ 13               | Appartement |     17049 |           3342
+ 13               | Maison      |      8117 |           4096
+ 14               | Appartement |      4436 |           3228
+ 14               | Maison      |      6428 |           2416
+ 15               | Appartement |       466 |           1351
+ 15               | Maison      |      1390 |           1300
+ 16               | Appartement |       382 |           1603
+ 16               | Maison      |      4317 |           1392
+ 17               | Appartement |      2489 |           3959
+ 17               | Maison      |      8699 |           2560
+ 18               | Appartement |       593 |           1450
+ 18               | Maison      |      3521 |           1221
+ 19               | Appartement |       677 |           1600
+ 19               | Maison      |      2560 |           1440
+ 21               | Appartement |      3762 |           2530
+ 21               | Maison      |      3720 |           2159
+ 22               | Appartement |      1606 |           2253
+ 22               | Maison      |      7287 |           1953
+ 23               | Appartement |        87 |            870
+ 23               | Maison      |      1673 |            852
+ 24               | Appartement |       727 |           1667
+ 24               | Maison      |      5080 |           1624
+ 25               | Appartement |      3574 |           2152
+ 25               | Maison      |      3084 |           2032
+ 26               | Appartement |      2587 |           1901
+ 26               | Maison      |      3976 |           2463
+ 27               | Appartement |       973 |           1905
+ 27               | Maison      |      6067 |           1919
+ 28               | Appartement |      1065 |           2117
+ 28               | Maison      |      4108 |           1846
+ 29               | Appartement |      4017 |           2258
+ 29               | Maison      |      9196 |           2164
+ 2A               | Appartement |      1260 |           4072
+ 2A               | Maison      |       620 |           4639
+ 2B               | Appartement |      1351 |           3140
+ 2B               | Maison      |       654 |           3182
+ 30               | Appartement |      3676 |           2333
+ 30               | Maison      |      6191 |           2590
+ 31               | Appartement |     10225 |           2943
+ 31               | Maison      |      8652 |           2695
+ 32               | Appartement |       341 |           1588
+ 32               | Maison      |      2100 |           1595
+ 33               | Appartement |      8958 |           3625
+ 33               | Maison      |     12842 |           3117
+ 34               | Appartement |     11291 |           3410
+ 34               | Maison      |      8723 |           3000
+ 35               | Appartement |      5836 |           3373
+ 35               | Maison      |      8023 |           2427
+ 36               | Appartement |       233 |           1188
+ 36               | Maison      |      2688 |           1067
+ 37               | Appartement |      2692 |           2642
+ 37               | Maison      |      5051 |           2175
+ 38               | Appartement |      8634 |           2511
+ 38               | Maison      |      6948 |           2776
+ 39               | Appartement |      1047 |           1627
+ 39               | Maison      |      2094 |           1698
+ 40               | Appartement |      2037 |           3255
+ 40               | Maison      |      4487 |           2560
+ 41               | Appartement |       578 |           1762
+ 41               | Maison      |      3428 |           1505
+ 42               | Appartement |      4590 |           1282
+ 42               | Maison      |      4561 |           2071
+ 43               | Appartement |       564 |           1490
+ 43               | Maison      |      2074 |           1528
+ 44               | Appartement |      7753 |           3293
+ 44               | Maison      |     11842 |           2870
+ 45               | Appartement |      2383 |           2143
+ 45               | Maison      |      5815 |           1832
+ 46               | Appartement |       256 |           1537
+ 46               | Maison      |      2050 |           1594
+ 47               | Appartement |       652 |           1500
+ 47               | Maison      |      3681 |           1547
+ 48               | Appartement |       127 |           1500
+ 48               | Maison      |       643 |           1537
+ 49               | Appartement |      2488 |           2745
+ 49               | Maison      |      6912 |           2051
+ 50               | Appartement |       923 |           2356
+ 50               | Maison      |      5934 |           1878
+ 51               | Appartement |      2704 |           2314
+ 51               | Maison      |      3712 |           1909
+ 52               | Appartement |       216 |           1159
+ 52               | Maison      |      1683 |            964
+ 53               | Appartement |       530 |           1932
+ 53               | Maison      |      3616 |           1497
+ 54               | Appartement |      3761 |           1915
+ 54               | Maison      |      5295 |           1875
+ 55               | Appartement |       206 |           1103
+ 55               | Maison      |      1873 |           1072
+ 56               | Appartement |      2962 |           3333
+ 56               | Maison      |      7778 |           2472
+ 58               | Appartement |       454 |           1026
+ 58               | Maison      |      2649 |           1038
+ 59               | Appartement |      7414 |           2739
+ 59               | Maison      |     22428 |           1919
+ 60               | Appartement |      2127 |           2245
+ 60               | Maison      |      6696 |           2200
+ 61               | Appartement |       344 |           1201
+ 61               | Maison      |      3084 |           1348
+ 62               | Appartement |      2511 |           2250
+ 62               | Maison      |     13811 |           1703
+ 63               | Appartement |      3171 |           2112
+ 63               | Maison      |      5462 |           1806
+ 64               | Appartement |      5603 |           3456
+ 64               | Maison      |      4068 |           2468
+ 65               | Appartement |      1692 |           1743
+ 65               | Maison      |      1963 |           1761
+ 66               | Appartement |      4487 |           2356
+ 66               | Maison      |      5379 |           2532
+ 69               | Appartement |     15438 |           3716
+ 69               | Maison      |      5611 |           3567
+ 70               | Appartement |       409 |           1079
+ 70               | Maison      |      2189 |           1200
+ 71               | Appartement |      1640 |           1410
+ 71               | Maison      |      4988 |           1518
+ 72               | Appartement |      1364 |           1836
+ 72               | Maison      |      5930 |           1607
+ 73               | Appartement |      5518 |           3798
+ 73               | Maison      |      2302 |           3289
+ 74               | Appartement |      9540 |           4401
+ 74               | Maison      |      3939 |           4535
+ 75               | Appartement |     29418 |           9675
+ 75               | Maison      |       135 |          11863
+ 76               | Appartement |      5862 |           2222
+ 76               | Maison      |      9951 |           2091
+ 77               | Appartement |      5938 |           3282
+ 77               | Maison      |      9350 |           2906
+ 78               | Appartement |      7990 |           3933
+ 78               | Maison      |      6737 |           3711
+ 79               | Appartement |       450 |           1769
+ 79               | Maison      |      4633 |           1371
+ 80               | Appartement |      1152 |           2489
+ 80               | Maison      |      5572 |           1667
+ 81               | Appartement |       707 |           1962
+ 81               | Maison      |      3780 |           1686
+ 82               | Appartement |       620 |           1860
+ 82               | Maison      |      2577 |           1813
+ 83               | Appartement |     12914 |           3784
+ 83               | Maison      |      8467 |           4167
+ 84               | Appartement |      2510 |           2234
+ 84               | Maison      |      4314 |           2887
+ 85               | Appartement |      1851 |           3258
+ 85               | Maison      |      9252 |           2352
+ 86               | Appartement |      1078 |           2082
+ 86               | Maison      |      4458 |           1473
+ 87               | Appartement |      1429 |           1507
+ 87               | Maison      |      3559 |           1464
+ 88               | Appartement |      1170 |           1355
+ 88               | Maison      |      3126 |           1400
+ 89               | Appartement |       676 |           1447
+ 89               | Maison      |      3524 |           1382
+ 90               | Appartement |       832 |           1264
+ 90               | Maison      |       766 |           1676
+ 91               | Appartement |      6331 |           2944
+ 91               | Maison      |      6599 |           3300
+ 92               | Appartement |     15754 |           6417
+ 92               | Maison      |      2144 |           7185
+ 93               | Appartement |      8303 |           3981
+ 93               | Maison      |      3524 |           3811
+ 94               | Appartement |      9961 |           4740
+ 94               | Maison      |      3094 |           4772
+ 95               | Appartement |      5580 |           3198
+ 95               | Maison      |      5584 |           3489
+ 971              | Appartement |       869 |           3448
+ 971              | Maison      |       966 |           2490
+ 972              | Appartement |       868 |           3000
+ 972              | Maison      |       772 |           2350
+ 973              | Appartement |       316 |           2822
+ 973              | Maison      |       447 |           2679
+ 974              | Appartement |      2091 |           2850
+ 974              | Maison      |      2560 |           2778
+(194 rows)
+
+Time: 145969,758 ms (02:25,970)
+ code_commune |     nom_commune     | nb_ventes | prix_m2_median 
+--------------+---------------------+-----------+----------------
+ 75106        | Paris 06            |       724 |          13824
+ 75107        | Paris 07            |       878 |          13509
+ 73304        | Val-D Isere         |        74 |          12805
+ 75104        | Paris 04            |       545 |          12603
+ 75101        | Paris 01            |       268 |          12000
+ 75103        | Paris 03            |       708 |          11886
+ 75108        | Paris 08            |       617 |          11835
+ 75105        | Paris 05            |       898 |          11712
+ 75102        | Paris 02            |       377 |          11111
+ 73227        | Courchevel          |        99 |          10938
+ 83119        | Saint Tropez        |        88 |          10927
+ 75116        | Paris 16            |      2446 |          10824
+ 75109        | Paris 09            |      1126 |          10810
+ 73015        | Les Allues          |       108 |          10567
+ 92051        | Neuilly-sur-Seine   |       852 |          10317
+ 75117        | Paris 17            |      2512 |          10008
+ 75111        | Paris 11            |      2451 |           9917
+ 74056        | Chamonix Mont Blanc |       244 |           9838
+ 73296        | Tignes              |       151 |           9792
+ 75115        | Paris 15            |      3175 |           9500
+(20 rows)
+
+Time: 581537,537 ms (09:41,538)

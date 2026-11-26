@@ -1,0 +1,49 @@
+Timing is on.
+    zone_idf     | annee | nb_ventes | prix_m2_median 
+-----------------+-------+-----------+----------------
+ Grande couronne |  2021 |     18637 |           3405
+ Grande couronne |  2022 |     34208 |           3500
+ Grande couronne |  2023 |     26014 |           3427
+ Grande couronne |  2024 |     22386 |           3275
+ Grande couronne |  2025 |     25839 |           3333
+ Grande couronne |  2026 |     12205 |           3333
+ Paris           |  2021 |     16330 |          10833
+ Paris           |  2022 |     33879 |          10685
+ Paris           |  2023 |     27613 |          10098
+ Paris           |  2024 |     25089 |           9536
+ Paris           |  2025 |     29418 |           9675
+ Paris           |  2026 |     14269 |           9722
+ Petite couronne |  2021 |     22043 |           5795
+ Petite couronne |  2022 |     42068 |           5865
+ Petite couronne |  2023 |     32323 |           5600
+ Petite couronne |  2024 |     28143 |           5281
+ Petite couronne |  2025 |     34018 |           5385
+ Petite couronne |  2026 |     16412 |           5357
+(18 rows)
+
+Time: 132422,320 ms (02:12,422)
+ code_commune | nom_commune | nb_ventes | prix_m2_median 
+--------------+-------------+-----------+----------------
+ 75106        | Paris 06    |       724 |          13824
+ 75107        | Paris 07    |       878 |          13509
+ 75104        | Paris 04    |       545 |          12603
+ 75101        | Paris 01    |       268 |          12000
+ 75103        | Paris 03    |       708 |          11886
+ 75108        | Paris 08    |       617 |          11835
+ 75105        | Paris 05    |       898 |          11712
+ 75102        | Paris 02    |       377 |          11111
+ 75116        | Paris 16    |      2446 |          10824
+ 75109        | Paris 09    |      1126 |          10810
+ 75117        | Paris 17    |      2512 |          10008
+ 75111        | Paris 11    |      2451 |           9917
+ 75115        | Paris 15    |      3175 |           9500
+ 75114        | Paris 14    |      1553 |           9394
+ 75110        | Paris 10    |      1456 |           9255
+ 75112        | Paris 12    |      1648 |           9000
+ 75118        | Paris 18    |      3022 |           8841
+ 75113        | Paris 13    |      1513 |           8611
+ 75120        | Paris 20    |      1987 |           8333
+ 75119        | Paris 19    |      1514 |           8000
+(20 rows)
+
+Time: 105790,312 ms (01:45,790)
