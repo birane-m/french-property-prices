@@ -197,4 +197,4 @@ Timing is on.
  50               | Appartement |        2000 |        2356 |          17.8
 (194 rows)
 
-Time: 134134,323 ms (02:14,134)
+Time: 1676,365 ms (00:01,676)

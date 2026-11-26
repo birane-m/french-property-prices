@@ -1,0 +1,68 @@
+Timing is on.
+psql:sql/optimization/03_vue_materialisee.sql:9: NOTICE:  materialized view "vente_logement_mv" does not exist, skipping
+DROP MATERIALIZED VIEW
+Time: 6,787 ms
+SELECT 4244511
+Time: 140674,841 ms (02:20,675)
+COMMENT
+Time: 3,014 ms
+ANALYZE
+Time: 374,746 ms
+ nb_lignes | taille 
+-----------+--------
+   4244511 | 461 MB
+(1 row)
+
+Time: 165,612 ms
+REFRESH MATERIALIZED VIEW
+Time: 140047,397 ms (02:20,047)
+                                                                     QUERY PLAN                                                                      
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=92183.77..93926.23 rows=7851 width=22) (actual time=447.855..466.102 rows=20 loops=1)
+   Group Key: code_commune
+   Buffers: shared hit=2164 read=56964
+   ->  Gather Merge  (cost=92183.77..93698.07 rows=13002 width=12) (actual time=447.582..454.657 rows=29418 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=2156 read=56964
+         ->  Sort  (cost=91183.75..91197.29 rows=5418 width=12) (actual time=431.162..431.667 rows=9806 loops=3)
+               Sort Key: code_commune
+               Sort Method: quicksort  Memory: 807kB
+               Buffers: shared hit=2156 read=56964
+               Worker 0:  Sort Method: quicksort  Memory: 726kB
+               Worker 1:  Sort Method: quicksort  Memory: 769kB
+               ->  Parallel Seq Scan on vente_logement_mv  (cost=0.00..90847.73 rows=5418 width=12) (actual time=376.490..427.103 rows=9806 loops=3)
+                     Filter: ((NOT aberrant) AND ((code_departement)::text = '75'::text) AND (annee = 2025) AND (type_bien = 'Appartement'::text))
+                     Rows Removed by Filter: 1405031
+                     Buffers: shared hit=2048 read=56960
+ Planning:
+   Buffers: shared hit=57 read=7 dirtied=3
+ Planning Time: 0.432 ms
+ Execution Time: 466.149 ms
+(21 rows)
+
+Time: 468,785 ms
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=749691.10..813895.79 rows=40 width=29) (actual time=1390.089..2497.199 rows=40 loops=1)
+   Group Key: trimestre, type_bien
+   Buffers: shared hit=2144 read=56864, temp read=30779 written=30855
+   ->  Sort  (cost=749691.10..760391.80 rows=4280279 width=19) (actual time=1356.920..1630.895 rows=4158963 loops=1)
+         Sort Key: trimestre, type_bien
+         Sort Method: external merge  Disk: 122112kB
+         Buffers: shared hit=2144 read=56864, temp read=30523 written=30597
+         ->  Seq Scan on vente_logement_mv  (cost=0.00..102673.92 rows=4280279 width=19) (actual time=170.168..552.090 rows=4158963 loops=1)
+               Filter: (NOT aberrant)
+               Rows Removed by Filter: 85548
+               Buffers: shared hit=2144 read=56864
+ Planning:
+   Buffers: shared hit=5 read=2
+ Planning Time: 0.131 ms
+ JIT:
+   Functions: 10
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 0.884 ms, Inlining 17.783 ms, Optimization 93.484 ms, Emission 58.940 ms, Total 171.092 ms
+ Execution Time: 2509.535 ms
+(19 rows)
+
+Time: 2510,096 ms (00:02,510)

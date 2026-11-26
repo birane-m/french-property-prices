@@ -1,0 +1,76 @@
+Timing is on.
+psql:sql/optimization/05_partitionnement.sql:9: NOTICE:  table "vente_logement_part" does not exist, skipping
+DROP TABLE
+Time: 0,516 ms
+CREATE TABLE
+Time: 4,649 ms
+CREATE TABLE
+Time: 4,565 ms
+CREATE TABLE
+Time: 2,875 ms
+CREATE TABLE
+Time: 2,475 ms
+CREATE TABLE
+Time: 2,285 ms
+CREATE TABLE
+Time: 2,834 ms
+CREATE TABLE
+Time: 2,386 ms
+INSERT 0 4244511
+Time: 3417,083 ms (00:03,417)
+ANALYZE
+Time: 1709,647 ms (00:01,710)
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=204425.16..214452.14 rows=2 width=25) (actual time=823.203..955.863 rows=2 loops=1)
+   Group Key: type_bien
+   Buffers: shared hit=41 read=58975, temp read=3403 written=3768
+   ->  Sort  (cost=204425.16..206430.55 rows=802157 width=15) (actual time=714.579..762.799 rows=805557 loops=1)
+         Sort Key: type_bien
+         Sort Method: external merge  Disk: 20528kB
+         Buffers: shared hit=33 read=58975, temp read=2566 written=2579
+         ->  Seq Scan on vente_logement_mv  (cost=0.00..112050.02 rows=802157 width=15) (actual time=15.641..586.439 rows=805557 loops=1)
+               Filter: ((NOT aberrant) AND (annee = 2025))
+               Rows Removed by Filter: 3438954
+               Buffers: shared hit=33 read=58975
+ Planning:
+   Buffers: shared hit=22 read=3
+ Planning Time: 0.212 ms
+ JIT:
+   Functions: 10
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 0.514 ms, Inlining 0.000 ms, Optimization 0.535 ms, Emission 11.184 ms, Total 12.233 ms
+ Execution Time: 973.287 ms
+(19 rows)
+
+Time: 974,628 ms
+                                                                            QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=114464.94..124532.24 rows=2 width=25) (actual time=273.744..404.753 rows=2 loops=1)
+   Group Key: vente_logement_part.type_bien
+   Buffers: shared hit=3331 read=8087, temp read=3403 written=3768
+   ->  Sort  (cost=114464.94..116478.39 rows=805382 width=15) (actual time=169.803..217.017 rows=805557 loops=1)
+         Sort Key: vente_logement_part.type_bien
+         Sort Method: external merge  Disk: 20528kB
+         Buffers: shared hit=3331 read=8087, temp read=2566 written=2579
+         ->  Seq Scan on vente_logement_part_2025 vente_logement_part  (cost=0.00..21694.22 rows=805382 width=15) (actual time=5.782..90.726 rows=805557 loops=1)
+               Filter: ((NOT aberrant) AND (annee = 2025))
+               Rows Removed by Filter: 16541
+               Buffers: shared hit=3331 read=8087
+ Planning:
+   Buffers: shared hit=45
+ Planning Time: 0.245 ms
+ JIT:
+   Functions: 10
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 0.445 ms, Inlining 0.000 ms, Optimization 0.323 ms, Emission 5.487 ms, Total 6.255 ms
+ Execution Time: 407.963 ms
+(19 rows)
+
+Time: 408,735 ms
+BEGIN
+Time: 0,134 ms
+ALTER TABLE
+Time: 1,908 ms
+ROLLBACK
+Time: 0,171 ms

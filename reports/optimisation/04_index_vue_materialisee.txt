@@ -1,0 +1,82 @@
+Timing is on.
+psql:sql/optimization/04_index_vue_materialisee.sql:9: NOTICE:  index "vlmv_departement_annee_idx" does not exist, skipping
+DROP INDEX
+Time: 2,276 ms
+                                                                     QUERY PLAN                                                                      
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=92183.77..93926.23 rows=7851 width=22) (actual time=185.427..198.093 rows=20 loops=1)
+   Group Key: code_commune
+   Buffers: shared hit=2296 read=56832
+   ->  Gather Merge  (cost=92183.77..93698.07 rows=13002 width=12) (actual time=185.238..190.266 rows=29418 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=2288 read=56832
+         ->  Sort  (cost=91183.75..91197.29 rows=5418 width=12) (actual time=181.462..181.911 rows=9806 loops=3)
+               Sort Key: code_commune
+               Sort Method: quicksort  Memory: 849kB
+               Buffers: shared hit=2288 read=56832
+               Worker 0:  Sort Method: quicksort  Memory: 728kB
+               Worker 1:  Sort Method: quicksort  Memory: 726kB
+               ->  Parallel Seq Scan on vente_logement_mv  (cost=0.00..90847.73 rows=5418 width=12) (actual time=132.182..177.743 rows=9806 loops=3)
+                     Filter: ((NOT aberrant) AND ((code_departement)::text = '75'::text) AND (annee = 2025) AND (type_bien = 'Appartement'::text))
+                     Rows Removed by Filter: 1405031
+                     Buffers: shared hit=2176 read=56832
+ Planning:
+   Buffers: shared hit=96 read=8
+ Planning Time: 0.723 ms
+ Execution Time: 198.314 ms
+(21 rows)
+
+Time: 201,045 ms
+CREATE INDEX
+Time: 1199,775 ms (00:01,200)
+ANALYZE
+Time: 194,054 ms
+ taille_index 
+--------------
+ 28 MB
+(1 row)
+
+Time: 1,789 ms
+                                                                              QUERY PLAN                                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=41796.55..42038.47 rows=7469 width=22) (actual time=13.835..21.627 rows=20 loops=1)
+   Group Key: code_commune
+   Buffers: shared read=467
+   ->  Sort  (cost=41796.55..41826.26 rows=11884 width=12) (actual time=13.733..14.586 rows=29418 loops=1)
+         Sort Key: code_commune
+         Sort Method: quicksort  Memory: 1918kB
+         Buffers: shared read=467
+         ->  Index Scan using vlmv_departement_annee_idx on vente_logement_mv  (cost=0.43..40992.20 rows=11884 width=12) (actual time=0.104..6.272 rows=29418 loops=1)
+               Index Cond: (((code_departement)::text = '75'::text) AND (annee = 2025))
+               Filter: ((NOT aberrant) AND (type_bien = 'Appartement'::text))
+               Rows Removed by Filter: 739
+               Buffers: shared read=467
+ Planning:
+   Buffers: shared hit=37 read=1
+ Planning Time: 0.195 ms
+ Execution Time: 21.658 ms
+(16 rows)
+
+Time: 22,245 ms
+                                                                      QUERY PLAN                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=82962.45..82962.46 rows=1 width=8) (actual time=132.734..135.769 rows=1 loops=1)
+   Buffers: shared hit=2807 read=56201
+   ->  Gather  (cost=82962.23..82962.44 rows=2 width=8) (actual time=132.465..135.760 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=2807 read=56201
+         ->  Partial Aggregate  (cost=81962.23..81962.24 rows=1 width=8) (actual time=128.582..128.583 rows=1 loops=3)
+               Buffers: shared hit=2807 read=56201
+               ->  Parallel Seq Scan on vente_logement_mv  (cost=0.00..81108.84 rows=341355 width=0) (actual time=1.084..116.735 rows=274033 loops=3)
+                     Filter: (annee = 2025)
+                     Rows Removed by Filter: 1140804
+                     Buffers: shared hit=2807 read=56201
+ Planning:
+   Buffers: shared hit=2 read=1
+ Planning Time: 0.116 ms
+ Execution Time: 135.792 ms
+(16 rows)
+
+Time: 136,281 ms

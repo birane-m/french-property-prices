@@ -21,7 +21,7 @@ Timing is on.
  Petite couronne |  2026 |     16412 |           5357
 (18 rows)
 
-Time: 132422,320 ms (02:12,422)
+Time: 490,596 ms
  code_commune | nom_commune | nb_ventes | prix_m2_median 
 --------------+-------------+-----------+----------------
  75106        | Paris 06    |       724 |          13824
@@ -46,4 +46,4 @@ Time: 132422,320 ms (02:12,422)
  75119        | Paris 19    |      1514 |           8000
 (20 rows)
 
-Time: 105790,312 ms (01:45,790)
+Time: 50,369 ms
