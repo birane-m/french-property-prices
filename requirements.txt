@@ -1,3 +1,6 @@
 pandas
 jupyterlab
 nbstripout
+sqlalchemy
+psycopg[binary]
+matplotlib
