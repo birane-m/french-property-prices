@@ -4,11 +4,11 @@
 \subsection{Décisions prises}
 
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.22}
-\caption{Décisions du cadrage et de l'exploration (21 au 26 novembre 2026).}\label{tab:decisions}
+\caption{Registre des décisions (21 au 26 novembre 2026).}\label{tab:decisions}
 \begin{tabularx}{\textwidth}{@{}P{0.8cm}P{4.4cm}L@{}}\toprule
 ID & Décision & Justification\\\midrule
 D1 & Version DVF géolocalisées & Colonnes normalisées, identifiant de vente et coordonnées des parcelles\\
-D2 & Période 2021-2025, France entière en base & Tous les millésimes disponibles~; le volume rend l'étude d'optimisation réelle\\
+D2 & France entière en base & Le volume rend l'étude d'optimisation réelle (période précisée par D13)\\
 D3 & Zoom sur Paris et l'Île-de-France & Marché aux dynamiques propres, détaillé par arrondissement et par couronne\\
 D4 & Nettoyage en SQL dans PostgreSQL (ELT) & Passage à l'échelle, transformations au plus près des données, scripts reproductibles\\
 D5 & Schémas \code{raw}, \code{core}, \code{analytics} & Flux lisible du brut aux indicateurs~; données brutes conservées\\
@@ -18,24 +18,26 @@ D8 & Unité d'analyse~: la vente (\code{id_mutation}) & Prix et date constants d
 D9 & Lignes identiques conservées & Pas d'identifiant de local dans DVF~: des locaux distincts peuvent donner des lignes identiques\\
 D10 & Règle du prix au m² et surface réelle bâtie & Testées sur l'échantillon~; surface Carrez trop souvent absente\\
 D11 & Import final à partir des fichiers annuels & Découpage par département archivé depuis octobre 2026\\
-D12 & Notebooks publiés sans sorties (nbstripout) & Les sorties affichent des lignes brutes, qui ne doivent pas être publiées\\\bottomrule
+D12 & Notebooks publiés sans sorties (nbstripout) & Les sorties affichent des lignes brutes, qui ne doivent pas être publiées\\
+D13 & Période~: juillet 2021 à juin 2026 & Toute la livraison d'octobre 2026~; comparaisons annuelles sur 2022 à 2025\\
+D14 & Colonnes chargées par leur nom & L'ordre et le nom des colonnes peuvent changer d'une livraison à l'autre\\
+D15 & Nature la plus fréquente et signalement des natures multiples & 113 ventes mélangent plusieurs natures~; exclues des indicateurs de prix\\
+D16 & Valeurs aberrantes~: hors des 1\textsuperscript{er} et 99\textsuperscript{e} centiles, par département et année & Seuils adaptés à chaque marché local~; ventes signalées, non supprimées\\
+D17 & Seuil de publication~: 30 ventes & Une médiane sur moins de 30 ventes est trop instable\\\bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Points ouverts}
-Le point P1 (règle du prix au m²) est résolu par la décision D10.
+Les points P1 (règle du prix au m²), P2 (valeurs aberrantes) et P5 (seuil de publication) sont résolus par les décisions D10, D16 et D17.
 \begin{itemize}
-  \item \textbf{P2. Valeurs aberrantes}~: choisir une règle à partir de la distribution
-  observée, par exemple écarter les ventes situées hors des 1\textsuperscript{er} et
-  99\textsuperscript{e} centiles du prix au m², par département et par année.
   \item \textbf{P3. Accès de Power BI aux données}~: PostgreSQL sous Windows ou export des vues
   d'indicateurs (section~\ref{sec:exploitation}).
   \item \textbf{P4. Mises à jour semestrielles}~: rechargement complet ou mise à jour partielle
   lorsque de nouveaux fichiers DVF sont publiés.
-  \item \textbf{P5. Seuil de publication}~: nombre minimal de ventes en dessous duquel une
-  médiane n'est pas affichée.
   \item \textbf{P6. Identifiant durable}~: \code{id_mutation} n'étant pas stable entre les
   livraisons, définir comment identifier une vente d'une livraison à l'autre, si nécessaire.
+  \item \textbf{P7. Noms de communes}~: remplacer les noms abrégés et non accentués de la
+  livraison par ceux du référentiel officiel de l'INSEE.
 \end{itemize}
 
 \subsection{Hors périmètre et extensions possibles}

@@ -8,14 +8,15 @@
 \begin{tabularx}{\textwidth}{@{}P{3.1cm}LP{2.3cm}@{}}\toprule
 Élément & Position retenue & Statut\\\midrule
 Source & DVF géolocalisées, dérivées des fichiers de la DGFiP & \valide\\
-Période & 2021 à 2025, soit les cinq millésimes disponibles & \valide\\
+Période & Juillet 2021 à juin 2026 (livraison d'octobre 2026)~; comparaisons annuelles sur les années complètes 2022 à 2025 & \valide\\
 Territoire en base & France entière (hors Alsace-Moselle et Mayotte, absents des données) & \valide\\
 Analyses & Vue nationale, puis zoom sur Paris et l'Île-de-France & \valide\\
 Biens analysés & Appartements et maisons pour les indicateurs de prix~; autres biens conservés en base & \valide\\
 Unité des indicateurs & La vente (\code{id_mutation}), et non la ligne du fichier & \valide\\
 Ventes retenues pour le prix au m² & Règle détaillée en section~\ref{sec:prix-m2} & \valide\\
 Surface de référence & Surface réelle bâtie du logement & \valide\\
-Traitement des valeurs aberrantes & Règle à définir à partir de la distribution observée & \ouvert\\\bottomrule
+Valeurs aberrantes & Ventes hors des 1\textsuperscript{er} et 99\textsuperscript{e} centiles du prix au m², par département et par année, signalées et exclues des indicateurs & \valide\\
+Seuil de publication & Pas de médiane affichée sur moins de 30 ventes & \valide\\\bottomrule
 \end{tabularx}
 \end{table}
 
@@ -58,5 +59,7 @@ d'exploration.
 Cette règle a des limites connues~: le prix d'une maison inclut son terrain, et celui d'un
 appartement peut inclure une cave ou un parking. Par ailleurs, un appartement répété sur
 plusieurs lignes (combinaison avec des natures de culture) est compté plusieurs fois~;
-la modélisation devra compter les locaux distincts. Les valeurs aberrantes restent à
-traiter (991 ventes sous 3\,000~€/m² et 88 au-dessus de 30\,000~€/m² dans l'échantillon).
+la modélisation devra compter les locaux distincts. Les valeurs aberrantes sont traitées
+par la règle des centiles~: ce qui est aberrant à Paris ne l'est pas ailleurs, d'où un calcul
+par département et par année. Les ventes concernées restent dans la base, signalées par
+une colonne dédiée.

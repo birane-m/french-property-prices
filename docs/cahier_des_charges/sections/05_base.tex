@@ -50,19 +50,22 @@ schémas, un par étape.
 \end{itemize}
 
 \subsection{Modélisation}
-La structure définitive sera arrêtée après l'exploration des données. Le travail attendu
-comprend~:
+Le modèle est décrit en détail, avec son diagramme, dans \code{docs/modele_donnees.md}.
+Le schéma \code{core} comprend~:
 \begin{itemize}
-  \item l'identification des entités~; les entités pressenties sont la commune, la vente
-  (mutation), le bien (local), la parcelle et le lot~;
-  \item le choix des clés primaires et étrangères, et la vérification de leur unicité réelle
-  dans les données~;
-  \item la détermination des relations et de leurs cardinalités~; par exemple, une vente
-  peut porter sur plusieurs biens et plusieurs parcelles~;
-  \item un diagramme entité-association et un schéma relationnel documentés~;
-  \item une normalisation jusqu'à la troisième forme normale lorsqu'elle est pertinente,
-  en commençant par la suppression du groupe répété des lots.
+  \item cinq tables principales~: \code{vente}, \code{local}, \code{lot}, \code{terrain} et
+  \code{parcelle}~;
+  \item six tables de référence~: \code{commune}, \code{departement}, \code{type_local},
+  \code{nature_mutation}, \code{nature_culture} et \code{nature_culture_speciale}.
 \end{itemize}
+Chaque information est rangée à un seul endroit~: la commune et les coordonnées dépendent
+de la parcelle, le prix et la date de la vente. La vente reçoit un identifiant propre, car
+\code{id_mutation} n'est pas stable entre livraisons. Au chargement, les combinaisons
+locaux × natures de culture sont défaites~; la règle s'applique à la quasi-totalité des
+cas, et les 5\,227 groupes où elle ne s'applique pas sont conservés tels quels.
+
+Le schéma \code{analytics} présente les données en étoile~: une vue centrale des ventes
+de logements (\code{vente_logement}) et une dimension géographique (\code{dim_commune}).
 
 \subsection{Exigences de préparation et de qualité}
 Toute transformation doit être accompagnée d'une raison et d'un contrôle.

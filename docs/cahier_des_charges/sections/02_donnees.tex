@@ -5,7 +5,6 @@
 Le jeu \textit{Demandes de valeurs foncières} est produit par la direction générale des
 finances publiques (DGFiP) et publié sur data.gouv.fr~\cite{dvf}. Il recense les
 transactions immobilières des cinq dernières années et il est mis à jour deux fois par an.
-En novembre 2026, il couvre les années 2021 à 2025.
 
 Le projet utilise la version \textbf{DVF géolocalisées}~\cite{dvf-geo}, dérivée des fichiers
 de la DGFiP. Par rapport aux fichiers bruts, elle propose des colonnes renommées, un
@@ -14,8 +13,11 @@ vente (\code{id_mutation}) et les coordonnées du centre de chaque parcelle.
 
 Depuis la livraison d'octobre 2026, Etalab publie un fichier par année et un fichier sur
 cinq ans~; l'ancien découpage par département est conservé comme archive. L'échantillon
-exploré provient de cette archive (livraison d'avril 2026). L'import complet utilisera
-les fichiers annuels de la livraison la plus récente.
+exploré provient de cette archive (livraison d'avril 2026).
+
+La base est alimentée par les six fichiers annuels de la livraison d'octobre 2026, qui
+couvre la période de juillet 2021 à juin 2026~: 20\,065\,182 lignes, soit 7\,302\,732
+ventes dans 97 départements et 33\,341 communes.
 
 \subsection{Structure observée}
 Le fichier de Paris pour 2024 compte 74\,800 lignes, 40 colonnes et 36\,154 ventes
@@ -63,6 +65,16 @@ l'échantillon, 250 ventes affichent moins de 1\,000~€, dont plusieurs à 1~�
 contenant un logement sont inférieures à 10\,000~€. À l'inverse, 203 ventes dépassent
 10 millions d'euros (immeubles et ensembles). 25 ventes n'ont aucun prix. Ils devront être repérés, mesurés et
 traités par une règle déclarée, sans suppression silencieuse.
+
+\subsubsection{Natures multiples}
+Dans DVF, la nature de la mutation est portée par chaque ligne. Sur l'ensemble des
+données, 113 ventes mélangent plusieurs natures (par exemple «~Vente~» et «~Vente en l'état
+futur d'achèvement~»). Aucune vente n'a plusieurs dates.
+
+\subsubsection{Noms de communes}
+Dans la livraison d'octobre 2026, les noms de communes ne sont pas accentués et suivent
+un format abrégé (par exemple «~Paris 06~» ou «~Val-D Isere~»), contrairement à la
+documentation d'Etalab. Les codes INSEE, qui servent aux jointures, ne sont pas concernés.
 
 \subsubsection{Groupe répété}
 Les colonnes \code{lot1} à \code{lot5} décrivent la même information sur cinq colonnes

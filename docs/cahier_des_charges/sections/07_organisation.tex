@@ -14,11 +14,11 @@ Dépôt en ligne, schémas créés, échantillon lisible & Réalisée\\
 2. Exploration & Étude de l'échantillon de Paris 2024 avec Pandas &
 Colonnes comprises, problèmes listés et chiffrés, règles proposées & Réalisée\\
 3. Modélisation & Entités, clés, cardinalités, diagramme, normalisation &
-Schéma validé et justifié, cohérent avec les données observées & À faire\\
+Schéma validé et justifié, cohérent avec les données observées & Réalisée\\
 4. Import et nettoyage & Chargement dans \code{raw}, transformation vers \code{core} en SQL &
-Contrôles de la section~\ref{sec:base} vérifiés sur toutes les années & À faire\\
+Contrôles de la section~\ref{sec:base} vérifiés sur toutes les années & Réalisée\\
 5. Requêtes et analyses & Requêtes répondant aux questions Q1 à Q5, vues \code{analytics} &
-Chaque question a un résultat, une interprétation et une limite & À faire\\
+Chaque question a un résultat, une interprétation et une limite & En cours\\
 6. Optimisation & Index, partitionnement, vues matérialisées, mesures &
 Gains mesurés avant et après, plans d'exécution expliqués & À faire\\
 7. Python et Power BI & Analyses en notebooks, tableau de bord &
@@ -41,14 +41,17 @@ french-property-prices/
 |   |-- dictionnaire_donnees.md   signification des colonnes
 |   `-- notes.md           idées et constats au fil de l'eau
 |-- notebooks/             exploration et analyses
+|-- scripts/               téléchargement et chargement des fichiers DVF
 |-- sql/
-|   |-- schema/            création des schémas et des tables
-|   |-- import/            chargement dans raw
+|   |-- schema/            création des tables (core, raw)
 |   |-- transform/         passage de raw à core
-|   |-- analytics/         vues d'indicateurs
+|   |-- checks/            contrôles après chargement
+|   |-- analytics/         vues d'analyse (schéma en étoile)
+|   |-- queries/           requêtes des questions métier
 |   `-- optimization/      index, partitionnement, mesures
-|-- src/                   scripts Python (téléchargement, connexion)
-|-- reports/               figures et rapport final
+|-- src/                   code Python (connexion à la base)
+|-- reports/
+|   `-- resultats/         résultats agrégés des requêtes
 |-- dashboard/             fichier Power BI
 |-- requirements.txt
 |-- README.md
