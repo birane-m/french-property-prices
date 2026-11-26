@@ -8,9 +8,14 @@
 --      disposition et parcelle : les terrains sont les natures de culture distinctes,
 --      chaque local est répété (nombre de lignes / nombre de natures de culture) fois ;
 --      si la division ne tombe pas juste, les lignes sont gardées telles quelles ;
---   3. une surface Carrez nulle ou négative est considérée comme absente.
+--   3. une surface Carrez nulle ou négative est considérée comme absente ;
+--   4. la nature d'une vente est la plus fréquente parmi ses lignes ; les ventes dont les
+--      lignes portent plusieurs natures sont signalées (nature_multiple).
 
 BEGIN;
+
+-- Plus de mémoire pour les regroupements et les tris (valable pour cette transaction)
+SET LOCAL work_mem = '512MB';
 
 TRUNCATE core.lot, core.local, core.terrain, core.vente, core.parcelle, core.commune,
          core.departement, core.type_local, core.nature_mutation,
@@ -80,15 +85,21 @@ SELECT id_parcelle,
 FROM ligne
 GROUP BY id_parcelle;
 
-INSERT INTO core.vente (livraison, id_mutation, date_mutation, id_nature_mutation, valeur_fonciere)
-SELECT l.livraison,
-       l.id_mutation,
-       min(l.date_mutation)::date,
-       min(n.id_nature_mutation),
-       max(l.valeur_fonciere)::numeric(15, 2)
-FROM ligne AS l
-JOIN core.nature_mutation AS n ON n.libelle = l.nature_mutation
-GROUP BY l.livraison, l.id_mutation;
+INSERT INTO core.vente (livraison, id_mutation, date_mutation, id_nature_mutation,
+                        valeur_fonciere, nature_multiple)
+SELECT v.livraison, v.id_mutation, v.date_mutation, n.id_nature_mutation,
+       v.valeur_fonciere, v.nature_multiple
+FROM (
+    SELECT livraison,
+           id_mutation,
+           min(date_mutation)::date AS date_mutation,
+           mode() WITHIN GROUP (ORDER BY nature_mutation) AS nature,
+           max(valeur_fonciere)::numeric(15, 2) AS valeur_fonciere,
+           count(DISTINCT nature_mutation) > 1 AS nature_multiple
+    FROM ligne
+    GROUP BY livraison, id_mutation
+) AS v
+JOIN core.nature_mutation AS n ON n.libelle = v.nature;
 
 -- ---------------------------------------------------------------------------
 -- 3. Locaux : on défait les combinaisons avec les natures de culture
@@ -204,7 +215,11 @@ UNION ALL SELECT 'lots', count(*) FROM core.lot
 UNION ALL SELECT 'terrains', count(*) FROM core.terrain
 UNION ALL SELECT 'parcelles', count(*) FROM core.parcelle
 UNION ALL SELECT 'communes', count(*) FROM core.commune
+UNION ALL SELECT 'ventes à natures multiples', count(*) FROM core.vente WHERE nature_multiple
 UNION ALL SELECT 'groupes non dédoublonnés', count(DISTINCT (livraison, id_mutation, numero_disposition, id_parcelle))
           FROM local_distinct WHERE NOT groupe_coherent;
 
 COMMIT;
+
+-- Statistiques à jour pour que PostgreSQL choisisse de bons plans de requête
+ANALYZE core.vente, core.local, core.lot, core.terrain, core.parcelle, core.commune;

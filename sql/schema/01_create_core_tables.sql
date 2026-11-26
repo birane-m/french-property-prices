@@ -71,11 +71,14 @@ CREATE TABLE core.vente (
     date_mutation      date NOT NULL,
     id_nature_mutation smallint NOT NULL REFERENCES core.nature_mutation,
     valeur_fonciere    numeric(15, 2) CHECK (valeur_fonciere >= 0),
+    nature_multiple    boolean NOT NULL DEFAULT false,
     UNIQUE (livraison, id_mutation)
 );
 COMMENT ON TABLE core.vente IS 'Une ligne par vente (id_mutation d''une livraison DVF)';
 COMMENT ON COLUMN core.vente.livraison IS 'Livraison DVF d''origine, au format AAAA-MM (id_mutation n''est pas stable entre livraisons)';
 COMMENT ON COLUMN core.vente.valeur_fonciere IS 'Prix de la vente ; vide pour les ventes sans prix';
+COMMENT ON COLUMN core.vente.id_nature_mutation IS 'Nature la plus fréquente parmi les lignes de la vente';
+COMMENT ON COLUMN core.vente.nature_multiple IS 'Vrai si les lignes de la vente portent plusieurs natures (ex. Vente et VEFA) ; à exclure des indicateurs de prix';
 
 CREATE TABLE core.local (
     id_local                  bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

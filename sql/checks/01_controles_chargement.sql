@@ -24,14 +24,13 @@ WITH controles AS (
                 GROUP BY id_chargement, id_mutation
                 HAVING count(DISTINCT valeur_fonciere) > 1) AS t)
 
-    -- La date et la nature sont constantes à l'intérieur d'une vente
+    -- La date est constante à l'intérieur d'une vente
     UNION ALL
-    SELECT 4, 'Ventes avec plusieurs dates ou natures', 0,
+    SELECT 4, 'Ventes avec plusieurs dates', 0,
            (SELECT count(*) FROM (
                 SELECT 1 FROM raw.dvf
                 GROUP BY id_chargement, id_mutation
-                HAVING count(DISTINCT date_mutation) > 1
-                    OR count(DISTINCT nature_mutation) > 1) AS t)
+                HAVING count(DISTINCT date_mutation) > 1) AS t)
 
     -- Chaque vente a au moins un local ou un terrain
     UNION ALL
@@ -50,6 +49,11 @@ WITH controles AS (
     UNION ALL
     SELECT 7, 'Ventes sans prix (information)', NULL,
            (SELECT count(*) FROM core.vente WHERE valeur_fonciere IS NULL)
+
+    -- Ventes à natures multiples (information : exclues des indicateurs de prix)
+    UNION ALL
+    SELECT 8, 'Ventes à natures multiples (information)', NULL,
+           (SELECT count(*) FROM core.vente WHERE nature_multiple)
 )
 SELECT num, controle, attendu, obtenu,
        CASE
