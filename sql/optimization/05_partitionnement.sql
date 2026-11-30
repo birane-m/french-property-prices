@@ -1,7 +1,7 @@
 -- Expérience 5 : partitionnement par année.
 -- La table est découpée en une partition par année. Une requête qui filtre sur l'année
 -- ne lit que la partition concernée (élagage des partitions, ou « partition pruning »).
--- L'expérience porte sur une copie de la vue matérialisée.
+-- L'expérience porte sur une copie de la vue matérialisée, supprimée à la fin du script.
 -- Exécution : psql -P pager=off -d french_property_prices -f sql/optimization/05_partitionnement.sql
 
 \timing on
@@ -40,3 +40,6 @@ GROUP BY type_bien;
 BEGIN;
 ALTER TABLE analytics.vente_logement_part DETACH PARTITION analytics.vente_logement_part_2021;
 ROLLBACK;
+
+-- Fin de l'expérience : la table partitionnée n'est pas conservée (docs/optimisation.md)
+DROP TABLE analytics.vente_logement_part;
