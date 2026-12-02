@@ -4,7 +4,7 @@
 \subsection{Décisions prises}
 
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.22}
-\caption{Registre des décisions (21 au 26 novembre 2026).}\label{tab:decisions}
+\caption{Registre des décisions du cadrage, des données et de la modélisation (21 au 26 novembre 2026).}\label{tab:decisions}
 \begin{tabularx}{\textwidth}{@{}P{0.8cm}P{4.4cm}L@{}}\toprule
 ID & Décision & Justification\\\midrule
 D1 & Version DVF géolocalisées & Colonnes normalisées, identifiant de vente et coordonnées des parcelles\\
@@ -27,13 +27,26 @@ D17 & Seuil de publication~: 30 ventes & Une médiane sur moins de 30 ventes est
 \end{tabularx}
 \end{table}
 
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.22}
+\caption{Registre des décisions de la réalisation (27 novembre au 2 décembre 2026).}\label{tab:decisions2}
+\begin{tabularx}{\textwidth}{@{}P{0.8cm}P{4.4cm}L@{}}\toprule
+ID & Décision & Justification\\\midrule
+D18 & Analyses sur une vue matérialisée indexée par (département, année) & La vue d'analyse recalculait tout à chaque requête~; la requête sélective passe de près de deux minutes à quelques centièmes de seconde. Vue rafraîchie après chaque chargement\\
+D19 & Index sur les clés étrangères conservés, créés après la transformation & Aucun gain pour les analyses, qui lisent toutes les ventes~; utiles pour consulter le détail d'une vente et pour les suppressions en cascade\\
+D20 & Partitionnement par année non retenu & Impossible sur une vue matérialisée~; gain limité (temps divisé par 2,4 sur un filtre par année) avec seulement six années\\
+D21 & Power BI alimenté par un export CSV & PostgreSQL n'est pas disponible sous Windows~; seules les ventes retenues et la dimension des communes sont exportées\\
+D22 & Fichier Power BI non publié & Il contient toutes les ventes importées~; un export PDF et des images sont publiés à la place\\
+D23 & Reconstruction de la base par un script unique & Reproduction complète en une commande, dans l'ordre des scripts SQL, avec les contrôles de qualité\\\bottomrule
+\end{tabularx}
+\end{table}
+
 \subsection{Points ouverts}
-Les points P1 (règle du prix au m²), P2 (valeurs aberrantes) et P5 (seuil de publication) sont résolus par les décisions D10, D16 et D17.
+Les points P1 (règle du prix au m²), P2 (valeurs aberrantes), P3 (accès de Power BI aux
+données) et P5 (seuil de publication) sont résolus par les décisions D10, D16, D21 et D17.
 \begin{itemize}
-  \item \textbf{P3. Accès de Power BI aux données}~: PostgreSQL sous Windows ou export des vues
-  d'indicateurs (section~\ref{sec:exploitation}).
   \item \textbf{P4. Mises à jour semestrielles}~: rechargement complet ou mise à jour partielle
-  lorsque de nouveaux fichiers DVF sont publiés.
+  lorsque de nouveaux fichiers DVF sont publiés. Le script de reconstruction (D23) rend le
+  rechargement complet simple, au prix d'environ trente minutes de traitement.
   \item \textbf{P6. Identifiant durable}~: \code{id_mutation} n'étant pas stable entre les
   livraisons, définir comment identifier une vente d'une livraison à l'autre, si nécessaire.
   \item \textbf{P7. Noms de communes}~: remplacer les noms abrégés et non accentués de la

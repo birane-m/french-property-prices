@@ -45,7 +45,7 @@ schémas, un par étape.
   \item \code{raw}~: copie fidèle des fichiers, toutes colonnes en texte pour que l'import
   n'échoue jamais. Les données brutes restent disponibles pour vérifier une règle.
   \item \code{core}~: tables typées et normalisées, avec leurs clés et contraintes.
-  \item \code{analytics}~: vues et vues matérialisées qui calculent les indicateurs utilisés
+  \item \code{analytics}~: vues et vue matérialisée qui calculent les indicateurs utilisés
   par les analyses et le tableau de bord.
 \end{itemize}
 
@@ -81,30 +81,33 @@ Filtres explicites & Chaque règle de nettoyage documentée et chiffrée~; table
 Valeurs aberrantes & Règle déclarée, effets mesurés, lignes écartées comptées et non supprimées des données brutes.\\
 Intégrité & Clés primaires et étrangères, \code{NOT NULL} et \code{CHECK} sur les tables de \code{core}.\\
 Indicateurs vérifiables & Dénominateur (nombre de ventes) indiqué avec chaque médiane~; comparaison avec les statistiques officielles.\\
-Reproductibilité & Base reconstruite de zéro en exécutant les scripts SQL dans l'ordre.\\\bottomrule
+Reproductibilité & Base reconstruite de zéro par un seul script (\code{scripts/reconstruire_base.sh}), qui exécute les scripts SQL dans l'ordre.\\\bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Optimisation des performances}
-L'étude d'optimisation porte sur les requêtes réellement utilisées par les analyses et le
-tableau de bord, par exemple le calcul du prix médian pour une commune et une période.
-Chaque optimisation est mesurée avec \code{EXPLAIN ANALYZE}, avant et après.
+L'étude d'optimisation porte sur deux requêtes réellement utilisées par les analyses et le
+tableau de bord~: une requête sélective (prix médian des appartements de Paris par
+arrondissement en 2025) et une requête large (série trimestrielle nationale). Chaque
+optimisation est appliquée seule et mesurée avec \code{EXPLAIN (ANALYZE, BUFFERS)}, sur les
+données réelles complètes.
 
 \begin{itemize}
-  \item \textbf{Index B-tree} sur les colonnes de filtre (commune, date), avec lecture des plans
-  d'exécution (parcours séquentiel ou parcours d'index).
-  \item \textbf{Index composite}, par exemple \code{(code_commune, date_mutation)}, et effet
-  de l'ordre des colonnes.
-  \item \textbf{Index sur les clés étrangères} et coût des jointures selon la stratégie choisie
-  par PostgreSQL.
-  \item \textbf{Partitionnement par année}, justifié par l'arrivée des données par millésime~:
-  élimination des partitions inutiles et suppression d'une année en une opération.
-  \item \textbf{Vues matérialisées} pour les agrégats du tableau de bord, rafraîchies après
-  chaque mise à jour des données.
-  \item \textbf{Import en masse}~: \code{COPY} comparé à des insertions ligne par ligne, et
-  création des index avant ou après le chargement.
+  \item \textbf{Index sur les clés étrangères} de \code{core}~: effet mesuré sur les
+  jointures des deux requêtes.
+  \item \textbf{Vue matérialisée} des ventes de logements~: le résultat de la vue d'analyse
+  est calculé une fois et stocké.
+  \item \textbf{Index composite} \code{(code_departement, annee)} sur la vue matérialisée,
+  avec l'effet de l'ordre des colonnes.
+  \item \textbf{Partitionnement par année}, testé sur une copie de la vue matérialisée~:
+  élimination des partitions inutiles.
 \end{itemize}
 
-Les mesures sont faites sur les données réelles, sans données synthétiques. Les temps
-obtenus dépendent de l'ordinateur utilisé~: ils seront présentés comme des comparaisons
-relatives (avec et sans optimisation), et non comme des performances absolues.
+Les choix qui en découlent sont consignés dans le registre (décisions D18 à D20). Les
+mesures, les plans d'exécution et leur analyse sont présentés dans
+\code{docs/optimisation.md}~; les sorties complètes sont dans \code{reports/optimisation/}.
+L'import utilise \code{COPY}, et les index sont créés après le chargement~; ces deux choix
+n'ont pas fait l'objet d'une mesure comparative.
+
+Les temps obtenus dépendent de l'ordinateur utilisé~: ils sont présentés comme des
+comparaisons relatives (avec et sans optimisation), et non comme des performances absolues.

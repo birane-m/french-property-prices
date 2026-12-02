@@ -6,7 +6,7 @@ Le projet est réalisé phase par phase. Une phase n'est commencée qu'une fois 
 vérifiée.
 
 \begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.22}
-\caption{Phases du projet, critères de passage et état au 26 novembre 2026.}\label{tab:phases}
+\caption{Phases du projet, critères de passage et état au 2 décembre 2026.}\label{tab:phases}
 \begin{tabularx}{\textwidth}{@{}P{2.9cm}LLP{1.8cm}@{}}\toprule
 Phase & Travail & Critère de passage & État\\\midrule
 1. Installation & Dépôt GitHub, base \code{french_property_prices}, schémas, environnement Python, échantillon &
@@ -18,41 +18,47 @@ Schéma validé et justifié, cohérent avec les données observées & Réalisé
 4. Import et nettoyage & Chargement dans \code{raw}, transformation vers \code{core} en SQL &
 Contrôles de la section~\ref{sec:base} vérifiés sur toutes les années & Réalisée\\
 5. Requêtes et analyses & Requêtes répondant aux questions Q1 à Q5, vues \code{analytics} &
-Chaque question a un résultat, une interprétation et une limite & En cours\\
+Chaque question a un résultat, une interprétation et une limite & Réalisée\\
 6. Optimisation & Index, partitionnement, vues matérialisées, mesures &
-Gains mesurés avant et après, plans d'exécution expliqués & À faire\\
+Gains mesurés avant et après, plans d'exécution expliqués & Réalisée\\
 7. Python et Power BI & Analyses en notebooks, tableau de bord &
-Graphiques et tableau de bord alimentés par la base & À faire\\
-8. Documentation & README, rapport, nettoyage du dépôt &
-Reproduction possible à partir de la documentation seule & À faire\\\bottomrule
+Graphiques et tableau de bord alimentés par la base & Réalisée\\
+8. Documentation & README, cahier des charges final, nettoyage du dépôt &
+Reproduction possible à partir de la documentation seule & En cours\\\bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Structure du dépôt}
-La structure suivante est indicative et pourra évoluer.
+Structure du dépôt à la fin de la réalisation~:
 
 \noindent\begin{minipage}{\textwidth}\small
 \begin{verbatim}
 french-property-prices/
 |-- data/                  (non versionné)
-|   `-- raw/               fichiers DVF téléchargés
+|   |-- raw/               fichiers DVF téléchargés
+|   `-- export/            fichiers CSV pour Power BI
 |-- docs/
 |   |-- cahier_des_charges/   sources LaTeX de ce document
 |   |-- dictionnaire_donnees.md   signification des colonnes
+|   |-- modele_donnees.md  modèle de la base et choix
+|   |-- optimisation.md    étude d'optimisation
 |   `-- notes.md           idées et constats au fil de l'eau
 |-- notebooks/             exploration et analyses
-|-- scripts/               téléchargement et chargement des fichiers DVF
+|-- scripts/               téléchargement, chargement,
+|                          reconstruction et export
 |-- sql/
-|   |-- schema/            création des tables (core, raw)
+|   |-- schema/            schémas, tables et index
 |   |-- transform/         passage de raw à core
 |   |-- checks/            contrôles après chargement
-|   |-- analytics/         vues d'analyse (schéma en étoile)
+|   |-- analytics/         vues d'analyse et vue matérialisée
 |   |-- queries/           requêtes des questions métier
-|   `-- optimization/      index, partitionnement, mesures
+|   `-- optimization/      scripts de l'étude d'optimisation
 |-- src/                   code Python (connexion à la base)
 |-- reports/
+|   |-- figures/           graphiques des notebooks
+|   |-- optimisation/      plans d'exécution mesurés
+|   |-- powerbi/           export PDF et images du tableau de bord
 |   `-- resultats/         résultats agrégés des requêtes
-|-- dashboard/             fichier Power BI
 |-- requirements.txt
 |-- README.md
 |-- .gitattributes         notebooks publiés sans sorties
@@ -69,8 +75,8 @@ french-property-prices/
   \item les requêtes d'analyse, fondamentales et avancées, rattachées aux questions métier~;
   \item une étude d'optimisation avec ses mesures~;
   \item les notebooks d'exploration et d'analyse connectés à la base~;
-  \item le tableau de bord Power BI~;
-  \item un README clair et un rapport final.
+  \item le tableau de bord Power BI, publié sous forme d'export PDF et d'images~;
+  \item un README clair, qui présente le projet, ses résultats et la façon de le reproduire.
 \end{enumerate}
 
 \subsection{Critères de réussite}
